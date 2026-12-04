@@ -1,5 +1,5 @@
 /* Palavra a Dois: funciona sem internet e recebe notificações (Firebase Cloud Messaging). */
-const CACHE = "pad-v1";
+const CACHE = "pad-v2";
 const CORE = ["./", "index.html", "manifest.json", "firebase-config.js", "media/evangelhos.json", "media/leituras.json", "media/icloud-453.jpg", "media/sao-pedro-poster.jpg", "icons/icon-192.png"];
 
 /* Notificações: só liga se o firebase-config.js estiver preenchido */
