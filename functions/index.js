@@ -6,8 +6,8 @@ const { getMessaging } = require("firebase-admin/messaging");
 
 // TROQUE pelo endereço do app no GitHub Pages (com a barra no final).
 const APP_URL = "https://marcelovitoriano.github.io/palavraadois/";
-// Mesma região em que vocês criaram o banco Firestore (São Paulo = southamerica-east1).
-const REGIAO = "southamerica-east1";
+// Região do banco Firestore (Estados Unidos: us-central1 ou nam5 -> use "us-central1").
+const REGIAO = "us-central1";
 
 initializeApp();
 

@@ -22,7 +22,7 @@ Até aqui já funcionam: Evangelho do dia com o texto, leituras do casal, os 73 
 2. **Adicionar app › Web** (ícone `</>`), dê um nome e copie o bloco `firebaseConfig`. Cole os valores no arquivo **`firebase-config.js`** deste repositório.
 3. **Authentication › Primeiros passos › E-mail/senha › Ativar**.
 4. **Authentication › Configurações › Domínios autorizados › Adicionar domínio**: `marcelovitoriano.github.io`.
-5. **Firestore Database › Criar banco de dados**, local **southamerica-east1 (São Paulo)**, modo de produção.
+5. **Firestore Database › Criar banco de dados**, local **Estados Unidos (us-central1 / nam5)**, modo de produção. (São Paulo pode não aparecer no plano gratuito.)
 6. **Firestore › Regras**: apague o que estiver lá, cole o conteúdo do arquivo **`firestore.rules`**, **troque os dois e-mails** pelos de vocês e toque em **Publicar**.
 7. Envie o `firebase-config.js` preenchido para o GitHub (substituindo o antigo).
 
