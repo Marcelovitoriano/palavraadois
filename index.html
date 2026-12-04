@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palavra a Dois</title>
+<meta name="description" content="Bíblia, Evangelho do dia e reflexões para o casal.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Palavra a Dois">
+<script src="firebase-config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: sereno, íntimo, sóbrio — uma Bíblia de cabeceira para um casal.
+   IDEA: o missal/lecionário: a cor do dia litúrgico tinge a página inteira.
+   PICTURE: o ano litúrgico como faixa de estações, com o dia marcado.
+   COLOUR and TYPE: branco e tinta; um único acento = cor litúrgica do dia. Literata + Inter.
+   LAYOUT: uma coluna calma de leitura (até 760px), navegação simples em abas. */
+:root{color-scheme:light dark;--dove:light-dark(#a8332e,#e0807a);--bg:light-dark(#ffffff,#121211);--ink:light-dark(#1c1b19,#ecebe6);--mute:light-dark(#6b6862,#a6a39c);--line:light-dark(#e7e5e0,#2b2a27);--soft:light-dark(#f7f6f3,#1a1a18);--acc:#5e4a86;--accs:light-dark(#efeaf6,#221d2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Literata,Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px}
+h3{font-size:19px;line-height:1.25;margin:0}
+a{color:var(--acc)}p{margin:0 0 12px}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(4vw,18px)}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:Literata,serif;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand svg{flex:none}
+.hright{display:flex;align-items:center;gap:6px;min-width:0}
+.snd{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.snd[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}.snd[aria-pressed=true] .off{display:none}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:8px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{color:var(--ink);background:var(--soft)}
+</style>
+<header><div class="wrap top">
+  <a class="brand" href="#hoje"><svg width="30" height="30" viewBox="0 12 200 200" aria-hidden="true"><g fill="none" stroke="var(--dove)" stroke-width="5.58" stroke-linecap="round" stroke-linejoin="round"><path d="M95 58 C84 44 60 28 26 24 Q32.8 27.4 29 34 Q36.3 35.8 34 43 Q41.9 43.1 42 51 Q50.2 50.0 52 58 Q60.1 55.4 64 63 Q72.5 59.7 78 67 Q86.6 63.1 93 70"></path><path d="M 105 58 C 116 44 140 28 174 24 Q 167.2 27.4 171 34 Q 163.7 35.8 166 43 Q 158.1 43.1 158 51 Q 149.8 50 148 58 Q 139.9 55.4 136 63 Q 127.5 59.7 122 67 Q 113.4 63.1 107 70"></path><path d="M108 76 C99 66 90 52 94 40 C96 32 104 32 106 40 C110 52 101 66 92 76"></path><path d="M92 76 C89 81 86 86 82 91 Q84 97 91 96 Q94 101 100 98 Q106 101 109 96 Q116 97 118 91 C114 86 111 81 108 76"></path></g><circle cx="78" cy="156" r="50" fill="none" stroke="currentColor" stroke-width="9.0"></circle><circle cx="122" cy="156" r="50" fill="none" stroke="currentColor" stroke-width="9.0"></circle><path d="M100 111.1 A50 50 0 0 1 100 200.9 A50 50 0 0 1 100 111.1 Z" style="fill:var(--acc);transition:fill .4s"></path></svg>Palavra a Dois</a>
+  <div class="hright"><button class="snd" id="snd" aria-label="Mostrar o player de música" aria-expanded="false" aria-controls="player" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle><path class="off" d="M3 3l18 18"></path></svg></button>
+  <nav aria-label="Seções"><a href="#hoje">Hoje</a><a href="#leituras">Leituras do casal</a><a href="#recados">Recados<span class="badge" id="nbadge" hidden></span></a><a href="#livros">Os 73 livros</a><a href="#fontes">Fontes</a></nav></div>
+</div></header>
+
+<style>
+main{padding-block:28px 64px}
+body:has(.player:not([hidden])) main{padding-bottom:300px}
+.view{display:none}.view.on{display:block}
+.datebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn.icon{width:44px;padding:0;font-size:18px}
+input[type=date]{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+.eyebrow{font-size:14px;color:var(--mute);margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:3px 10px;border-radius:99px;background:var(--accs);color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--acc);border:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 26px}
+.gospel{border-top:3px solid var(--acc);background:var(--soft);border-radius:0 0 14px 14px;padding:22px clamp(18px,3vw,28px);margin-bottom:26px}
+.gtitle{font-size:15px;color:var(--mute);margin-bottom:6px}
+.gtext{font-family:Literata,Georgia,serif;font-size:18px;line-height:1.75;margin:4px 0 14px}
+.gtext sup{font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:var(--acc);margin:0 3px 0 1px;line-height:0}
+.gresp{font-family:Literata,Georgia,serif;font-style:italic;margin-bottom:14px}
+.gref{font-family:Literata,serif;font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 10px}
+.year{margin:6px 0 30px}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;position:relative}
+.bar span{height:100%}
+.mark{position:absolute;top:-7px;bottom:-7px;width:3px;background:var(--ink);border-radius:2px;transform:translateX(-1px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.block{border-top:1px solid var(--line);padding-top:22px;margin-top:26px}
+ol.steps{padding-left:22px;margin:10px 0 0}ol.steps li{margin-bottom:10px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px;font-size:16px;resize:vertical}
+.saved{font-size:13px;color:var(--mute);min-height:20px;margin-top:6px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:24px;align-items:start}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.4}
+.vfig video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--soft);display:block}
+@media(max-width:640px){.hgrid{grid-template-columns:1fr}.vfig{max-width:280px}}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 4px;margin-top:12px;scrollbar-width:thin}
+.gal figure{flex:none;width:min(240px,70vw);scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;background:var(--soft)}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.banner{position:relative;margin:4px 0 26px}
+.banner img,.banner video{width:100%;height:clamp(200px,38vw,340px);object-fit:cover;border-radius:16px;display:block;background:var(--soft)}
+.rimg img{width:100%;max-height:520px;object-fit:cover;border-radius:16px;display:block;background:var(--soft);margin-top:22px}
+.thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;grid-row:span 2;background:var(--soft)}
+</style>
+<style>
+.splash{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);transition:opacity .6s}
+.splash.hide{opacity:0;pointer-events:none}
+.splash figure{margin:0;position:relative;min-height:0}
+.splash img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.splash figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--acc)}
+.splash .sc{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:40px max(5vw,24px);overflow:auto}
+.splash h2{font-size:clamp(40px,6vw,64px);line-height:1;margin:0;letter-spacing:-.02em}
+.splash p{font-family:Literata,serif;font-size:19px;line-height:1.45;max-width:30ch;color:var(--mute);margin:0}
+.splash .sbtns{display:flex;flex-direction:column;gap:8px;width:min(320px,100%);margin-top:12px}
+.bprim{min-height:52px;border-radius:14px;border:0;background:var(--ink);color:var(--bg);font-size:17px;font-weight:500;cursor:pointer}
+.bsec{min-height:44px;border-radius:14px;border:0;background:none;color:var(--ink);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.credit{font-size:13px;color:var(--mute);max-width:36ch}
+.bspot{min-height:48px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none;font-size:16px}
+@media(max-width:700px){.splash{grid-template-columns:1fr;grid-template-rows:42vh minmax(0,1fr)}.splash .sc{justify-content:flex-start;padding-top:24px;gap:12px}}
+</style>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="sp-t">
+  <figure><img src="media/icloud-453.jpg" alt="Nós dois na Praça de São Pedro, Vaticano"></figure>
+  <div class="sc">
+    <svg width="120" height="120" viewBox="0 12 200 200" role="img" aria-label="Símbolo Palavra a Dois: a pomba do Espírito Santo sobre dois anéis entrelaçados"><g fill="none" stroke="var(--dove)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"><path d="M95 58 C84 44 60 28 26 24 Q32.8 27.4 29 34 Q36.3 35.8 34 43 Q41.9 43.1 42 51 Q50.2 50.0 52 58 Q60.1 55.4 64 63 Q72.5 59.7 78 67 Q86.6 63.1 93 70"></path><path d="M 105 58 C 116 44 140 28 174 24 Q 167.2 27.4 171 34 Q 163.7 35.8 166 43 Q 158.1 43.1 158 51 Q 149.8 50 148 58 Q 139.9 55.4 136 63 Q 127.5 59.7 122 67 Q 113.4 63.1 107 70"></path><path d="M108 76 C99 66 90 52 94 40 C96 32 104 32 106 40 C110 52 101 66 92 76"></path><path d="M92 76 C89 81 86 86 82 91 Q84 97 91 96 Q94 101 100 98 Q106 101 109 96 Q116 97 118 91 C114 86 111 81 108 76"></path></g><circle cx="78" cy="156" r="50" fill="none" stroke="currentColor" stroke-width="5.0"></circle><circle cx="122" cy="156" r="50" fill="none" stroke="currentColor" stroke-width="5.0"></circle><path d="M100 111.1 A50 50 0 0 1 100 200.9 A50 50 0 0 1 100 111.1 Z" style="fill:var(--acc);transition:fill .4s"></path></svg>
+    <h2 id="sp-t" class="serif">Palavra <i style="font-weight:400">a</i> Dois</h2>
+    <p>A Palavra lida a dois, para o casal que se prepara para formar uma família.</p>
+    <div class="sbtns"><button class="bprim" id="sp-music">Entrar com música</button><a class="bspot" id="sp-spot" href="https://open.spotify.com/playlist/6IlcsYynAlPajBaS52Xewv" target="_blank" rel="noopener">Ouvir a nossa playlist</a><button class="bsec" id="sp-silent">Entrar em silêncio</button></div>
+    <span class="credit" id="sp-unread" style="color:var(--ink);font-weight:600" hidden></span>
+    <span class="credit">Música do app: Pachelbel e Bach, tocados pelo próprio app. A playlist de vocês toca no player do Spotify.</span>
+  </div>
+</div>
+<style>
+.player{position:fixed;right:16px;bottom:16px;z-index:40;width:min(360px,calc(100vw - 32px));background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:14px 14px 12px}
+.player[hidden]{display:none}
+.ptop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ptitle{font-size:14px;line-height:1.3;min-width:0}.ptitle b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptitle span{color:var(--mute);font-size:13px}
+.pbtns{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 6px}
+.pb{width:44px;height:44px;border-radius:50%;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.pb:hover{background:var(--soft)}.pb.main{width:52px;height:52px;background:var(--ink);color:var(--bg)}
+.pvol{display:flex;align-items:center;gap:4px}
+.pvol input{flex:1;accent-color:var(--acc);min-height:44px}
+.pemb{display:block;border:0;border-radius:12px;margin-top:8px;background:var(--soft)}
+.pspot{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;border-top:1px solid var(--line);padding-top:8px;font-size:14px;color:var(--ink);text-decoration:none}
+.pspot:hover{color:var(--acc)}
+@media(max-width:600px){.player{right:8px;left:8px;bottom:8px;width:auto}}
+</style>
+<section class="player" id="player" aria-label="Player de música" hidden>
+  <div class="ptop"><div class="ptitle"><b id="p-t">Cânone em Ré</b><span id="p-a">Johann Pachelbel</span></div><button class="pb" id="p-close" aria-label="Ocultar o player"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  <div class="pbtns">
+    <button class="pb" id="p-prev" aria-label="Música anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg></button>
+    <button class="pb main" id="p-play" aria-label="Tocar"><svg id="p-ic" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></button>
+    <button class="pb" id="p-next" aria-label="Próxima música"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"></path></svg></button>
+  </div>
+  <div class="pvol">
+    <button class="pb" id="p-mute" aria-label="Silenciar" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none"></path><path id="p-waves" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"></path><path id="p-x" d="M16 9l5 6M21 9l-5 6" style="display:none"></path></svg></button>
+    <button class="pb" id="p-down" aria-label="Diminuir volume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+    <input type="range" id="p-vol" min="0" max="100" step="5" value="60" aria-label="Volume">
+    <button class="pb" id="p-up" aria-label="Aumentar volume"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button>
+  </div>
+  <iframe class="pemb" id="p-emb" title="Nossa playlist no Spotify" data-src="https://open.spotify.com/embed/playlist/6IlcsYynAlPajBaS52Xewv?utm_source=generator" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+  <a class="pspot" id="p-spot" href="https://open.spotify.com/playlist/6IlcsYynAlPajBaS52Xewv" target="_blank" rel="noopener">Abrir no aplicativo do Spotify ↗</a>
+</section>
+<div class="flap" id="flap" aria-hidden="true"><svg width="64" height="64" viewBox="20 8 160 100"><g fill="none" stroke="var(--dove)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path class="wl" d="M95 58 C84 44 60 28 26 24 Q32.8 27.4 29 34 Q36.3 35.8 34 43 Q41.9 43.1 42 51 Q50.2 50.0 52 58 Q60.1 55.4 64 63 Q72.5 59.7 78 67 Q86.6 63.1 93 70"></path><path class="wr" d="M 105 58 C 116 44 140 28 174 24 Q 167.2 27.4 171 34 Q 163.7 35.8 166 43 Q 158.1 43.1 158 51 Q 149.8 50 148 58 Q 139.9 55.4 136 63 Q 127.5 59.7 122 67 Q 113.4 63.1 107 70"></path><path d="M108 76 C99 66 90 52 94 40 C96 32 104 32 106 40 C110 52 101 66 92 76"></path><path d="M92 76 C89 81 86 86 82 91 Q84 97 91 96 Q94 101 100 98 Q106 101 109 96 Q116 97 118 91 C114 86 111 81 108 76"></path></g></svg></div>
+<style>
+.flap{position:fixed;left:50%;top:38%;z-index:45;pointer-events:none;opacity:0;transform:translate(-50%,-50%)}
+.flap svg{display:block;overflow:visible}
+.flap .wl,.flap .wr{transform-box:view-box}
+.flap .wl{transform-origin:95px 58px}.flap .wr{transform-origin:105px 58px}
+.flap.go{animation:flapRise .9s ease-out}
+.flap.go .wl{animation:wingL .45s ease-in-out 2}
+.flap.go .wr{animation:wingR .45s ease-in-out 2}
+@keyframes flapRise{0%{opacity:0;transform:translate(-50%,-38%) scale(.92)}25%{opacity:.9}70%{opacity:.75}100%{opacity:0;transform:translate(-50%,-62%) scale(1)}}
+@keyframes wingL{0%,100%{transform:rotate(0)}45%{transform:rotate(-16deg) scaleY(.82)}}
+@keyframes wingR{0%,100%{transform:rotate(0)}45%{transform:rotate(16deg) scaleY(.82)}}
+.view.on.enter{animation:viewIn .42s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<main class="wrap">
+<section class="view" id="v-hoje" aria-labelledby="t-hoje">
+  <div class="datebar">
+    <button class="btn icon" id="prev" aria-label="Dia anterior">‹</button>
+    <input type="date" id="dpick" aria-label="Escolher data">
+    <button class="btn icon" id="next" aria-label="Próximo dia">›</button>
+    <button class="btn" id="today">Hoje</button>
+  </div>
+  <div class="eyebrow" id="h-date"></div>
+  <h1 id="t-hoje">Evangelho do dia</h1>
+  <div class="meta" id="h-meta"></div>
+  <div class="hgrid">
+    <div>
+      <div class="gospel" id="h-gospel"></div>
+      <div class="year" aria-label="Ano litúrgico">
+        <div class="eyebrow" id="y-title">Ano litúrgico</div>
+        <div class="bar" id="y-bar"></div>
+        <div class="legend" id="y-leg"></div>
+      </div>
+    </div>
+    <figure class="vfig">
+      <video src="media/sao-pedro.mp4" poster="media/sao-pedro-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo do casal na Praça de São Pedro"></video>
+      <figcaption>Nós dois na Praça de São Pedro, Vaticano</figcaption>
+    </figure>
+  </div>
+  <div class="block" id="h-season"></div>
+  <div class="block">
+    <h3>Da nossa viagem</h3>
+    <p class="mute small">Roma, Vaticano, Florença, Toscana e norte da Itália.</p>
+    <div class="gal" id="gal" tabindex="0" aria-label="Fotos da viagem"></div>
+    <div class="galnav"><button class="btn icon" id="gprev" aria-label="Foto anterior">‹</button><button class="btn icon" id="gnext" aria-label="Próxima foto">›</button></div>
+  </div>
+  <div class="block">
+    <h3>Lectio divina a dois</h3>
+    <p class="mute small">Os passos propostos por Bento XVI em <i>Verbum Domini</i> 87, adaptados para o casal. Cerca de 15 minutos.</p>
+    <ol class="steps">
+      <li><b>Ler (lectio).</b> Um lê o Evangelho em voz alta, devagar. O outro escuta sem acompanhar no texto. Perguntem: o que o texto diz, em si mesmo?</li>
+      <li><b>Meditar (meditatio).</b> Leiam de novo, invertendo quem lê. Cada um diz uma palavra ou frase que ficou. Sem comentar a do outro.</li>
+      <li><b>Rezar (oratio).</b> Respondam a Deus com palavras simples, um de cada vez, a partir do que ouviram.</li>
+      <li><b>Contemplar (contemplatio).</b> Um minuto de silêncio juntos, de mãos dadas.</li>
+      <li><b>Agir (actio).</b> Escolham um gesto concreto para o casal até amanhã.</li>
+    </ol>
+  </div>
+  <div class="block">
+    <h3>Nossas anotações deste dia</h3>
+    <p class="mute small">Ficam guardadas só neste navegador.</p>
+    <textarea id="h-note" aria-label="Anotações do dia"></textarea>
+    <div class="saved" id="h-saved"></div>
+  </div>
+</section>
+
+<style>
+.intro{max-width:640px;margin:8px 0 26px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{border:1px solid var(--line);background:var(--bg);border-radius:99px;min-height:40px;padding:0 14px;cursor:pointer;font-size:15px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rlist{display:grid;gap:0;border-top:1px solid var(--line)}
+.ritem{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.ritem:hover h3{color:var(--acc)}
+.ritem h3{align-self:end}.ritem .ref{align-self:end;font-size:14px;color:var(--mute);white-space:nowrap}
+.ritem p{grid-column:2/-1;margin:0;color:var(--mute);font-size:15px}
+.done{font-size:13px;color:var(--acc)}
+</style>
+<section class="view" id="v-leituras" aria-labelledby="t-leit">
+  <h1 id="t-leit">Leituras do casal</h1>
+  <p class="intro mute">Dezesseis passagens sobre o matrimônio, a aliança e o desejo de formar uma família. Cada uma traz uma síntese, o contexto histórico e cultural com fontes, perguntas para conversar a dois, um gesto e uma oração.</p>
+  <figure class="banner">
+    <video src="media/ciprestes.mp4" poster="media/ciprestes-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Estrada de ciprestes na Toscana"></video>
+    <figcaption>Estrada de ciprestes na Toscana, filmada na nossa viagem</figcaption>
+  </figure>
+  <div class="filters" id="filters"></div>
+  <div class="rlist" id="rlist"></div>
+</section>
+
+<style>
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);min-height:44px;margin-bottom:8px}
+.sin{font-family:Literata,serif;font-size:19px;line-height:1.55;border-left:3px solid var(--acc);padding:4px 0 4px 18px;margin:22px 0 8px}
+.note{font-size:13px;color:var(--mute);margin-bottom:28px}
+.ctx{display:grid;gap:18px;margin-top:12px}
+.ctx div h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.ctx div p{margin:0}
+.src{font-size:13px;color:var(--mute);margin-top:4px}
+ul.q{padding-left:20px;margin:10px 0 0}ul.q li{margin-bottom:10px}
+.prayer{font-family:Literata,serif;font-style:italic;font-size:18px;line-height:1.6;background:var(--soft);border-radius:14px;padding:20px 22px;margin-top:10px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin-top:10px}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+</style>
+<section class="view" id="v-leitura"><div id="rdetail"></div></section>
+
+<style>
+.search{width:100%;border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 14px;font-size:16px;background:var(--bg);margin:18px 0 8px}
+.grp{margin-top:30px}
+.grp>h2{font-size:22px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:0}
+.grp .gsub{font-size:14px;color:var(--mute);margin:6px 0 4px}
+details.bk{border-bottom:1px solid var(--line)}
+details.bk summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:12px;padding:14px 4px;min-height:48px}
+details.bk summary::-webkit-details-marker{display:none}
+details.bk summary .ab{font-size:13px;color:var(--mute);width:3.2em;flex:none}
+details.bk summary .nm{font-family:Literata,serif;font-size:18px;flex:1}
+details.bk summary .dc{font-size:12px;color:var(--acc);white-space:nowrap}
+details.bk[open] summary .nm{color:var(--acc)}
+.bkb{padding:0 4px 18px calc(3.2em + 16px)}
+.bkb dl{margin:0;display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px 14px}
+.bkb dt{font-size:13px;color:var(--mute);padding-top:2px}.bkb dd{margin:0}
+@media(max-width:600px){.bkb{padding-left:4px}.bkb dl{grid-template-columns:1fr;gap:2px}.bkb dd{margin-bottom:8px}}
+</style>
+<section class="view" id="v-livros" aria-labelledby="t-liv">
+  <h1 id="t-liv">Os 73 livros</h1>
+  <figure class="banner" style="margin-top:18px">
+    <img src="media/icloud-401.jpg" alt="Painéis dourados da Porta do Paraíso, em Florença" style="object-position:50% 35%" loading="lazy">
+    <figcaption>Porta do Paraíso, de Lorenzo Ghiberti, no Batistério de Florença: painéis com cenas do Antigo Testamento</figcaption>
+  </figure>
+  <p class="intro mute" style="margin-bottom:0">O cânon católico: 46 livros do Antigo e 27 do Novo Testamento. Para cada um: nome original, origem do nome, contexto histórico e, quando há, uma ligação com a vida do casal. As datas são aproximadas e refletem o consenso acadêmico majoritário; onde há debate, isso é indicado.</p>
+  <input class="search" id="bsearch" type="search" placeholder="Buscar livro, palavra ou tema (ex.: aliança, exílio, Paulo)" aria-label="Buscar livro">
+  <div class="small mute" id="bcount"></div>
+  <div id="blist"></div>
+</section>
+
+<style>
+.refs{padding-left:20px}.refs li{margin-bottom:10px;font-size:15px}
+.method p{max-width:680px}
+</style>
+<section class="view method" id="v-fontes" aria-labelledby="t-fon">
+  <h1 id="t-fon">Fontes e método</h1>
+  <figure class="banner" style="margin-top:18px">
+    <img src="media/dbx-186.jpg" alt="Vista de Florença ao entardecer" loading="lazy">
+    <figcaption>Florença ao entardecer</figcaption>
+  </figure>
+  <div class="block" style="border:0;padding-top:8px">
+    <h3>Como este app foi feito</h3>
+    <p>As leituras seguem o que a Igreja pede na <i>Dei Verbum</i> 12: entender o que o autor sagrado quis dizer, atendendo aos gêneros literários, ao tempo e à cultura em que escreveu. Por isso cada passagem traz o contexto histórico e cultural, sempre com a fonte indicada.</p>
+    <p><b>Fotos e vídeos.</b> São da viagem de vocês à Itália e ao Vaticano (Dropbox e álbum compartilhado do iCloud). Foram reduzidas para o app e tiveram os dados de localização (GPS) removidos.</p>
+    <p><b>Recados.</b> Ficam guardados no Firebase do projeto de vocês, acessíveis só pelos dois e-mails autorizados nas regras. As fotos dos recados são reduzidas no próprio celular antes do envio e perdem os dados de localização.</p>
+    <p><b>Texto bíblico.</b> As sínteses das passagens são paráfrases nossas, não citações de uma tradução. Leia sempre o texto integral numa Bíblia católica (por exemplo, a tradução oficial da CNBB, a Bíblia de Jerusalém ou a Ave-Maria). A numeração dos Salmos aparece no padrão litúrgico brasileiro: hebraica, com a grega entre parênteses.</p>
+    <p><b>Datas e autoria.</b> Seguem o consenso majoritário da pesquisa bíblica e as introduções da Bíblia de Jerusalém. Quando a questão é debatida, o app diz isso.</p>
+    <p><b>Evangelho do dia.</b> O app calcula o calendário litúrgico no próprio aparelho: Páscoa, tempos litúrgicos, semanas, ciclo dominical (A, B, C), ano par ou ímpar, e as transferências próprias do Brasil (Epifania, Ascensão, São Pedro e São Paulo, Assunção e Todos os Santos celebrados no domingo; Nossa Senhora Aparecida em 12 de outubro). O texto do Evangelho aparece no próprio app, na tradução Bíblia Portuguesa Mundial, que é de domínio público (a tradução litúrgica oficial da CNBB é protegida por direitos autorais e não pode ser reproduzida aqui). As referências de domingos, solenidades, festas, Semana Santa, oitava da Páscoa e Advento são calculadas pelo app; as dos demais dias de semana vêm do projeto aberto Catholic Readings API (licença MIT), baseado no lecionário romano, e cobrem até 31 de dezembro de 2027. Nos poucos dias em que o calendário brasileiro difere do dessa base, o app indica o texto oficial no Vatican News.</p>
+  </div>
+  <div class="block">
+    <h3>Documentos da Igreja</h3>
+    <ul class="refs">
+      <li><i>Catecismo da Igreja Católica</i>, §§ 1601–1666 (o sacramento do matrimônio) e 2360–2379 (amor dos esposos, fecundidade).</li>
+      <li>Concílio Vaticano II, <i>Dei Verbum</i> (1965), n. 12; <i>Gaudium et Spes</i> (1965), nn. 47–52.</li>
+      <li>São João Paulo II, <i>Familiaris Consortio</i> (1981); <i>Homem e mulher os criou: catequeses sobre o amor humano</i> (1979–1984), incluindo as catequeses sobre o Cântico dos Cânticos e Tobias.</li>
+      <li>Bento XVI, <i>Verbum Domini</i> (2010), n. 87 (lectio divina).</li>
+      <li>Francisco, <i>Amoris Laetitia</i> (2016): cap. 1 (meditação sobre o Sl 128), nn. 90–119 (comentário a 1Cor 13) e n. 156 (Ef 5).</li>
+      <li>Pontifícia Comissão Bíblica, <i>A interpretação da Bíblia na Igreja</i> (1993).</li>
+      <li><i>Bíblia de Jerusalém</i>, nova edição revista (São Paulo: Paulus, 2002): introduções aos livros e notas.</li>
+    </ul>
+  </div>
+  <div class="block">
+    <h3>Estudos históricos e exegéticos</h3>
+    <ul class="refs">
+      <li>R. de Vaux, <i>Les institutions de l'Ancien Testament</i> (1958–60); trad. ingl. <i>Ancient Israel: Its Life and Institutions</i> (1961). Casamento, dote (mohar), levirato, família.</li>
+      <li>P. J. King e L. E. Stager, <i>Life in Biblical Israel</i> (Louisville: Westminster John Knox, 2001).</li>
+      <li>L. Koehler e W. Baumgartner, <i>The Hebrew and Aramaic Lexicon of the Old Testament</i> (HALOT), Leiden: Brill, 1994–2000. Etimologias hebraicas.</li>
+      <li>J. B. Pritchard (ed.), <i>Ancient Near Eastern Texts Relating to the Old Testament</i> (ANET), 3ª ed., Princeton, 1969. Enuma Elish; Código de Hammurabi.</li>
+      <li>J. R. Middleton, <i>The Liberating Image: The Imago Dei in Genesis 1</i> (Grand Rapids: Brazos, 2005).</li>
+      <li>R. Alter, <i>The Art of Biblical Narrative</i> (New York: Basic Books, 1981). A “cena-tipo” do encontro junto ao poço.</li>
+      <li>E. F. Campbell, <i>Ruth</i> (Anchor Bible 7, 1975); R. L. Hubbard, <i>The Book of Ruth</i> (NICOT, 1988).</li>
+      <li>P. K. McCarter, <i>I Samuel</i> (Anchor Bible 8, 1980).</li>
+      <li>J. A. Fitzmyer, <i>Tobit</i> (Commentaries on Early Jewish Literature, Berlin: De Gruyter, 2003); <i>The Gospel according to Luke I–IX</i> (Anchor Bible 28, 1981).</li>
+      <li>M. V. Fox, <i>The Song of Songs and the Ancient Egyptian Love Songs</i> (Madison: University of Wisconsin Press, 1985).</li>
+      <li>R. E. Brown, <i>The Gospel according to John I–XII</i> (Anchor Bible 29, 1966); <i>The Birth of the Messiah</i> (1977; ed. rev. 1993); <i>An Introduction to the New Testament</i> (1997).</li>
+      <li>J. Magness, <i>Stone and Dung, Oil and Spit: Jewish Daily Life in the Time of Jesus</i> (Grand Rapids: Eerdmans, 2011).</li>
+      <li>J. P. Meier, <i>A Marginal Jew</i>, vol. IV: <i>Law and Love</i> (New Haven: Yale, 2009). Divórcio no judaísmo do séc. I.</li>
+      <li>A. T. Lincoln, <i>Ephesians</i> (Word Biblical Commentary 42, 1990).</li>
+      <li>C. S. Keener, <i>The IVP Bible Background Commentary: New Testament</i> (2ª ed., 2014).</li>
+      <li>M. Noth, <i>Überlieferungsgeschichtliche Studien</i> (1943). Hipótese da História Deuteronomista.</li>
+      <li>Fontes antigas: Mishná (trad. H. Danby, Oxford, 1933), tratados <i>Ketubot</i> 5,2; <i>Gittin</i> 9,10; <i>Tamid</i> 5,2; <i>Yadayim</i> 3,5. Talmud Babilônico, <i>Yoma</i> 26a. Eusébio, <i>História Eclesiástica</i> III,39 (Papias). Ireneu, <i>Contra as Heresias</i> V,30,3. Aristóteles, <i>Política</i>, livro I.</li>
+    </ul>
+  </div>
+</section>
+<style>
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--acc);color:#fff;font-size:12px;font-weight:600}
+.badge[hidden]{display:none}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.ruser{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.rlogin,.rverify{max-width:420px;display:flex;flex-direction:column;gap:12px;margin:8px 0 28px}
+.rlogin label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.rlogin input{border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.lbtns{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.rstatus{font-size:14px;color:var(--mute);margin:8px 0 18px}
+.thread{display:flex;flex-direction:column;gap:14px;padding:8px 0 24px;min-height:200px}
+.msg{max-width:min(78%,520px);display:flex;flex-direction:column;gap:4px}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.bub{padding:12px 14px;border-radius:18px;background:var(--soft);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me .bub{background:var(--ink);color:var(--bg);border-bottom-right-radius:6px}
+.msg:not(.me) .bub{border-bottom-left-radius:6px}
+.msg img{display:block;max-width:100%;max-height:420px;border-radius:14px;background:var(--soft)}
+.mmeta{font-size:12px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.mdel{border:0;background:none;color:var(--mute);font-size:12px;cursor:pointer;min-height:32px;padding:0 4px;text-decoration:underline}
+.mdel.sure{color:#a8332e;font-weight:600}
+.day{align-self:center;font-size:12px;color:var(--mute);background:var(--soft);padding:3px 10px;border-radius:99px}
+.composer{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 16px;display:flex;flex-direction:column;gap:8px}
+.crow{display:flex;gap:8px;align-items:flex-end}
+.crow textarea{min-height:48px;max-height:180px;flex:1;margin:0}
+.cbtn{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cbtn.send{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cbtn:disabled{opacity:.45;cursor:default}
+.prev{display:flex;align-items:center;gap:10px;font-size:14px}
+.prev img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.18);text-decoration:none;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<section class="view" id="v-recados" aria-labelledby="t-rec">
+  <div class="rhead"><h1 id="t-rec">Recados</h1><div class="ruser" id="ruser" hidden><span id="rname"></span><button class="mdel" id="rnotif" type="button">Ativar notificações</button><button class="mdel" id="rout" type="button">Sair</button></div></div>
+  <p class="rstatus" id="rstatus">Conectando…</p>
+  <form class="rlogin" id="rlogin" hidden novalidate>
+    <label>E-mail<input type="email" id="lemail" autocomplete="email" required></label>
+    <label>Senha<input type="password" id="lpass" autocomplete="current-password" minlength="6" required></label>
+    <label id="lnamewrap" hidden>Como quer ser chamado(a)<input type="text" id="lname" maxlength="40" autocomplete="nickname"></label>
+    <div class="lbtns"><button class="bprim" id="lgo" type="submit">Entrar</button><button class="bsec" id="lmode" type="button">Primeira vez? Criar conta</button><button class="bsec" id="lforgot" type="button">Esqueci a senha</button></div>
+    <p class="small mute" id="lmsg" role="status"></p>
+  </form>
+  <div class="rverify" id="rverify" hidden><p>Enviamos um e-mail de confirmação para <b id="vemail"></b>. Abra o e-mail, toque no link e depois volte aqui.</p><div class="lbtns"><button class="bprim" id="vdone" type="button">Já confirmei</button><button class="bsec" id="vagain" type="button">Reenviar e-mail</button><button class="bsec" id="vout" type="button">Usar outra conta</button></div><p class="small mute" id="vmsg" role="status"></p></div>
+  <div class="thread" id="thread" aria-live="polite"></div>
+  <form class="composer" id="composer" hidden>
+    <div class="prev" id="cprev" hidden><img id="cprevimg" alt="Foto escolhida"><span>Foto pronta para enviar</span><button type="button" class="mdel" id="cprevx">Remover</button></div>
+    <div class="crow">
+      <label class="cbtn" id="cphoto" title="Anexar foto"><span class="sr">Anexar foto</span><input type="file" id="cfile" accept="image/*" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"></rect><circle cx="9" cy="11" r="2"></circle><path d="M21 17l-5-5-9 8"></path></svg></label>
+      <textarea id="ctext" rows="1" maxlength="2000" placeholder="Escreva um recado…" aria-label="Recado"></textarea>
+      <button class="cbtn send" id="csend" type="submit" aria-label="Enviar" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20l18-8L3 4v6l12 2-12 2z"></path></svg></button>
+    </div>
+    <div class="small mute" id="cmsg" role="status"></div>
+  </form>
+</section>
+<a class="toast" id="toast" href="#recados" hidden></a>
+</main>
+
+<script>
+{
+/* ============ DADOS: LEITURAS DO CASAL ============ */
+const R=[
+{id:"gn1",ref:"Gn 1,26-28.31",t:"À imagem de Deus, homem e mulher",tema:"Criação",
+sin:"Deus cria o ser humano à sua imagem e semelhança: homem e mulher os cria. A primeira palavra que lhes dirige é uma bênção: sejam fecundos, multipliquem-se e cuidem da terra. Ao final, Deus vê tudo o que fez e acha muito bom.",
+ctx:[["“Imagem” era um título de reis","No antigo Oriente Próximo, o rei era chamado “imagem” do deus, e estátuas do soberano o representavam em terras distantes. Gênesis estende esse título a todo ser humano, homem e mulher igualmente: cada um representa Deus no mundo.","Middleton 2005; Bíblia de Jerusalém, nota a Gn 1,26."],
+["Um contraste com a Babilônia","No poema babilônico Enuma Elish, a humanidade é feita do sangue de um deus derrotado (Kingu) para carregar o trabalho dos deuses (tabuinha VI). Em Gênesis, o ser humano nasce de uma bênção, não de um castigo.","ANET, pp. 60–72; Middleton 2005."],
+["Fecundidade como bênção","O texto apresenta a fecundidade antes de tudo como dom recebido, e o Catecismo lê aqui a vocação do matrimônio desde o princípio.","CIC 1604; 372."]],
+q:["Em que qualidade concreta eu reconheço em você a imagem de Deus?","O que significa “fecundidade” para nós hoje, além dos filhos: acolhida, trabalho, serviço?","Conseguimos entregar o desejo de um filho como bênção a receber, e não como meta a conquistar?"],
+gesto:"Esta noite, cada um diz ao outro uma qualidade em que vê a imagem de Deus nele ou nela.",
+or:"Senhor, que nos criaste por amor e nos abençoaste desde o princípio, ensina-nos a ver um no outro o teu rosto. Prepara a nossa casa para a vida que quiseres nos confiar. Amém."},
+
+{id:"gn2",ref:"Gn 2,18-24",t:"Os dois serão uma só carne",tema:"Criação",
+sin:"Não é bom que o homem esteja só, diz Deus, e decide fazer-lhe uma ajuda que lhe corresponda. Ao ver a mulher, o homem a reconhece: esta sim é osso dos meus ossos. Por isso o homem deixa pai e mãe, une-se à sua mulher, e os dois tornam-se uma só carne.",
+ctx:[["“Ajuda” não quer dizer inferior","A expressão hebraica ‘ezer kenegdô une ‘ezer (“socorro”), palavra que a Bíblia usa sobretudo para o próprio Deus que socorre (Ex 18,4; Sl 33,20; 121,1-2), a kenegdô, “que esteja diante dele, que lhe corresponda”.","HALOT, s.v. ‘ēzer; CIC 371."],
+["Um jogo de palavras","Em hebraico, ’ish (homem) e ’ishshah (mulher) soam quase iguais: o texto expressa a mesma natureza e dignidade.","Bíblia de Jerusalém, nota a Gn 2,23."],
+["“Deixar pai e mãe” surpreendia","Em Israel o costume era patrilocal: era a esposa quem ia morar com a família do marido. Dizer que o homem deixa os pais afirma que o novo vínculo tem precedência sobre os laços de origem.","de Vaux 1961, cap. sobre a família; Amoris Laetitia 13."],
+["Jesus volta a este texto","Para responder sobre o divórcio, Jesus cita Gn 1,27 e 2,24 (Mc 10,6-8; Mt 19,4-6).","CIC 1605."]],
+q:["Há algo das nossas famílias de origem que ainda precisamos “deixar” para sermos mais um casal?","Em que somos “socorro” um para o outro nesta fase?","Quando foi a última vez que nos olhamos com o espanto de “esta sim”?"],
+gesto:"Conversem sobre uma decisão recente que tomaram juntos e uma que algum de vocês tomou sozinho. O que aprenderam?",
+or:"Deus de amor, que não quiseste que vivêssemos sós, faze de nós uma só carne, sem que nenhum de nós se perca. Que nossa casa seja lugar de socorro e de alegria. Amém."},
+
+{id:"sara",ref:"Gn 18,1-15; 21,1-7",t:"Sara e Abraão: a espera e o riso",tema:"Espera de um filho",
+sin:"Em Mambré, Abraão acolhe três visitantes com pressa e generosidade. Eles anunciam que Sara, já idosa, terá um filho. Ela ri por dentro, incrédula. Vem a pergunta: “Há algo impossível para o Senhor?” Um ano depois nasce Isaac, e Sara diz que Deus lhe deu motivo de riso.",
+ctx:[["A hospitalidade do deserto","Oferecer água para os pés, sombra, pão, coalhada e um novilho era um dever sagrado nas culturas pastoris. O narrador insiste na prontidão de Abraão: ele corre, apressa-se.","King e Stager 2001."],
+["A esterilidade no mundo antigo","Era vista como grave infortúnio social. Leis mesopotâmicas previam casos em que a esposa dava uma escrava ao marido para gerar herdeiros (Código de Hammurabi §§ 144–147), costume que aparece em Gn 16 com Agar.","ANET, p. 172; de Vaux 1961."],
+["Isaac quer dizer “ele ri”","O nome hebraico Yitsḥaq liga as duas cenas: o riso incrédulo de Sara (18,12) se torna riso de alegria (21,6).","HALOT; Bíblia de Jerusalém, nota a Gn 21,6."],
+["As “mães estéreis” da Bíblia","Sara, Rebeca, Raquel, a mãe de Sansão, Ana e Isabel: o nascimento é narrado como dom de Deus, e Lucas retoma esse modelo ao contar o nascimento de João Batista.","Brown, The Birth of the Messiah, 1993."]],
+q:["Em que momentos a espera nos fez “rir por dentro”, de desânimo?","Como podemos viver a hospitalidade, abrir a casa e o coração, enquanto esperamos?","O Catecismo lembra que a vida de um casal tem pleno sentido mesmo quando os filhos não vêm (CIC 1654). Como isso nos toca?"],
+gesto:"Convidem alguém para uma refeição em casa nesta semana.",
+or:"Senhor, para quem nada é impossível, olha a nossa espera. Guarda-nos do desânimo e da comparação. Dá-nos um coração hospitaleiro, e que um dia possamos rir de alegria como Sara. Amém."},
+
+{id:"rebeca",ref:"Gn 24,50-67",t:"Rebeca disse: “Irei”",tema:"Aliança",
+sin:"O servo de Abraão busca uma esposa para Isaac e encontra Rebeca junto a um poço, generosa com um estrangeiro. A família pergunta à própria Rebeca se ela quer partir, e ela responde: “Irei”. Isaac a recebe na tenda de sua mãe, ela se torna sua esposa, e ele a ama.",
+ctx:[["Casamentos entre famílias","Os casamentos eram combinados entre famílias, de preferência dentro do mesmo clã. Os presentes à noiva e a seus parentes (24,53) se aproximam do mohar, a compensação dada à família da noiva (cf. Gn 34,12; Ex 22,15-16).","de Vaux 1961."],
+["Perguntaram a Rebeca","Num contexto de casamentos arranjados, o texto registra que a própria Rebeca é consultada e consente (24,57-58).","Gn 24,57-58; Bíblia de Jerusalém."],
+["O poço, lugar de encontro","Isaac e Rebeca, Jacó e Raquel (Gn 29), Moisés e Séfora (Ex 2): o encontro com a futura esposa junto a um poço é uma “cena-tipo” da narrativa bíblica.","Alter 1981, cap. 3."],
+["“E ele a amou”","Gn 24,67 é a primeira vez que a Bíblia diz explicitamente que um marido amou sua esposa, e acrescenta que ela o consolou após a morte de sua mãe.","Gn 24,67."]],
+q:["Como foi o nosso “sim”? O que nos levou a dizer “irei”?","Que gestos de generosidade vimos um no outro antes de casar e queremos cultivar?","De que perdas ou mudanças o nosso amor já nos consolou?"],
+gesto:"Contem um ao outro a lembrança do dia em que perceberam que queriam casar.",
+or:"Senhor, que conduziste os passos de Rebeca, renova em nós o “sim” do nosso casamento. Que nosso amor seja consolo nas perdas e coragem nos começos. Amém."},
+
+{id:"raquel",ref:"Gn 29,15-30; 30,1-2.22-24",t:"Raquel e Jacó: amor e angústia",tema:"Espera de um filho",
+sin:"Jacó serve sete anos por Raquel, e eles lhe parecem poucos dias, tamanho é seu amor. Enganado, recebe Lia primeiro. Mais tarde Raquel, sem filhos, diz: “Dá-me filhos, senão morro”. Jacó responde, irritado: “Estou eu no lugar de Deus?” Por fim Deus se lembra de Raquel, e ela dá à luz José.",
+ctx:[["Trabalho no lugar do dote","Sem bens, Jacó paga o mohar com anos de trabalho para o sogro.","de Vaux 1961."],
+["Uma festa de sete dias","Labão pede que Jacó “complete a semana” de festa (29,27). Banquetes de casamento de sete dias também aparecem em Jz 14,12.","de Vaux 1961."],
+["“Deus se lembrou”","Na Bíblia, “lembrar-se” (zakhar) não supõe esquecimento: é Deus agir em favor de alguém, como em Gn 8,1 com Noé.","HALOT, s.v. zkr; Bíblia de Jerusalém."],
+["O nome José","Gn 30,23-24 explica o nome com dois jogos de palavras: “Deus tirou (’asaf) a minha vergonha” e “que o Senhor me acrescente (yosef) outro filho”.","Bíblia de Jerusalém, nota a Gn 30,24."]],
+q:["A angústia de Raquel se volta contra Jacó, e ele responde com frustração. Isso já aconteceu entre nós?","Como fazer da espera algo que carregamos juntos, e não um peso que um põe sobre o outro?","O que nos ajuda a confiar que Deus “se lembra” de nós?"],
+gesto:"Cada um completa em voz alta: “Quando a espera pesa, o que mais me ajuda que você faça é…”.",
+or:"Deus que te lembraste de Raquel, lembra-te de nós. Quando a espera nos ferir, que não firamos um ao outro. Une a nossa dor e a nossa esperança em ti. Amém."},
+
+{id:"rute",ref:"Rt 1,16-17; 4,13-17",t:"Teu povo será o meu povo",tema:"Aliança",
+sin:"Rute, moabita e viúva, recusa-se a deixar a sogra Noemi: aonde fores, irei; teu povo será o meu povo, e teu Deus, o meu Deus. Em Belém, Booz, parente da família, assume o direito de resgate e casa-se com Rute. Nasce Obed, avô do rei Davi.",
+ctx:[["Ḥesed, a palavra-chave","O livro gira em torno de ḥesed (1,8; 2,20; 3,10): lealdade amorosa que vai além do que a lei exige.","Campbell 1975; Hubbard 1988."],
+["O resgatador e o levirato","O go’el era o parente próximo encarregado de resgatar terras e pessoas da família (Lv 25,25). Isso se liga ao levirato (Dt 25,5-10), o casamento com a viúva de um parente para dar descendência ao falecido.","de Vaux 1961; Hubbard 1988."],
+["Negócios na porta da cidade","Booz resolve a questão diante de dez anciãos na porta da cidade, onde se faziam os atos jurídicos. Tirar a sandália selava a transação (4,7-8).","King e Stager 2001."],
+["Uma estrangeira na genealogia de Jesus","Rute aparece na genealogia de Mateus (Mt 1,5). Na tradição judaica, o livro é lido na festa de Shavuot (Pentecostes).","Campbell 1975."]],
+q:["“Aonde fores, irei”: onde essa fidelidade escolhida nos é pedida hoje?","Acolhemos bem a família um do outro, sogros incluídos?","Que gesto de ḥesed, além do dever, podemos ter um com o outro esta semana?"],
+gesto:"Façam um gesto de carinho concreto para a família de origem do cônjuge (uma ligação, uma visita, uma mensagem).",
+or:"Senhor, que guiaste Rute até Belém, dá-nos uma fidelidade que escolhe e permanece. Abençoa nossas famílias e faze de nós uma casa onde todos encontrem lugar. Amém."},
+
+{id:"ana",ref:"1Sm 1,1-20",t:"Ana: a oração na amargura",tema:"Espera de um filho",
+sin:"Ana é amada por seu marido Elcana, mas não tem filhos e é provocada pela outra esposa. Elcana tenta consolá-la: “Não sou eu para ti melhor do que dez filhos?” No santuário de Silo, Ana reza em silêncio, só movendo os lábios, e o sacerdote Eli pensa que ela está embriagada. Ela explica sua dor, volta em paz e concebe Samuel.",
+ctx:[["Duas esposas, uma rivalidade","A poligamia era tolerada e muitas vezes ligada à falta de filhos. A rivalidade entre esposas é tema recorrente: Sara e Agar, Raquel e Lia, Ana e Penena.","de Vaux 1961."],
+["O santuário de Silo","Antes do Templo de Jerusalém, a Arca da Aliança ficava em Silo (1Sm 3,3), destino de peregrinações anuais das famílias.","McCarter 1980."],
+["Uma oração diferente","O texto nota que Ana falava no coração, sem voz (1,13), o que Eli estranha. Ela promete consagrar o filho: “a navalha não passará sobre sua cabeça”, como no voto de nazireu (Nm 6,5).","1Sm 1,11-13; McCarter 1980."],
+["O cântico de Ana e o de Maria","O cântico de Ana (1Sm 2,1-10) é um dos modelos do Magnificat (Lc 1,46-55).","Brown, The Birth of the Messiah, 1993."]],
+q:["Elcana ama, mas não alcança a dor de Ana. Como escutar a dor do outro sem minimizá-la?","Qual oração cada um de nós guarda em silêncio e nunca disse em voz alta ao outro?","O que nos devolve a paz, como Ana ao sair do santuário?"],
+gesto:"Reservem dez minutos para que cada um fale de seus sentimentos sobre a espera, enquanto o outro só escuta.",
+or:"Senhor, que ouviste a oração silenciosa de Ana, ouve também o que não sabemos dizer. Que nosso amor seja abrigo, e que saiamos da tua presença em paz. Amém."},
+
+{id:"tobias",ref:"Tb 8,4-9",t:"A oração da noite de núpcias",tema:"Aliança",
+sin:"Na noite do casamento, Tobias convida Sara a rezar. Juntos bendizem a Deus e recordam a criação de Adão e Eva. Tobias declara que toma Sara como esposa não por impulso, mas com sinceridade de coração, e pedem a graça de envelhecer juntos. Os dois respondem: “Amém, amém”.",
+ctx:[["Um livro deuterocanônico","Tobias faz parte do cânon católico, mas não do judaico nem do protestante. Foi escrito provavelmente entre os séculos III e II a.C.; fragmentos em aramaico e hebraico foram achados em Qumran (4Q196–200).","Fitzmyer 2003."],
+["Um contrato de casamento","Raguel redige por escrito o contrato de casamento da filha (Tb 7), forma antiga do que o judaísmo chama ketubá. A festa durou catorze dias (8,20).","Fitzmyer 2003."],
+["Na liturgia do matrimônio","Este trecho é uma das leituras do Ritual do Matrimônio e é citado pelo Catecismo ao falar do amor dos esposos.","CIC 2361."]],
+q:["Já rezamos juntos, em voz alta, pelo nosso casamento?","O que significa para nós “envelhecer juntos”?","Como guardamos a pureza de intenção no modo como nos amamos?"],
+gesto:"Rezem juntos esta noite, com palavras próprias, inspirados na oração de Tobias e Sara.",
+or:"Bendito sejas, Deus dos nossos pais. Tu criaste o homem e a mulher para que fossem companhia e apoio. Tem misericórdia de nós e concede-nos envelhecer juntos. Amém, amém."},
+
+{id:"cantico",ref:"Ct 2,8-14; 8,6-7",t:"O amor é forte como a morte",tema:"Amor",
+sin:"A amada ouve a voz do amado que chega saltando pelos montes e a convida: levanta-te, o inverno passou. No fim do poema, ela pede: põe-me como selo sobre o teu coração, porque o amor é forte como a morte, e as águas não conseguem apagá-lo.",
+ctx:[["“Cântico dos Cânticos”","O título hebraico Shir hashirim é um superlativo: “o cântico por excelência”.","Bíblia de Jerusalém, introdução ao Cântico."],
+["Poesia de amor do antigo Oriente","O livro tem paralelos próximos com os cantos de amor egípcios: imagens de jardins, perfumes e o tratamento de “irmã” para a amada (Ct 4,9).","Fox 1985."],
+["Leitura literal e espiritual","Rabi Aqiba chamou o Cântico de “santo dos santos” entre os escritos (Mishná, Yadayim 3,5). Judeus o leram como amor entre Deus e Israel; cristãos, entre Cristo e a Igreja (Orígenes, Bernardo de Claraval). São João Paulo II dedicou-lhe catequeses sobre o amor humano.","Mishná Yadayim 3,5; João Paulo II, catequeses de 1984."],
+["O selo","O selo (ḥotam) era um sinete levado ao pescoço num cordão ou no dedo: marca de identidade e pertença (cf. Gn 38,18).","King e Stager 2001."]],
+q:["Reconhecemos o corpo, a ternura e o desejo como dons de Deus?","Que “invernos” já passaram por nós? O que floresceu depois?","O que nos ajuda a não deixar as águas do cansaço apagar o amor?"],
+gesto:"Escrevam um bilhete curto de amor um para o outro e escondam onde o outro vá encontrar.",
+or:"Deus, fonte de todo amor, põe-nos como selo no coração um do outro. Que nenhuma água apague o que acendeste em nós. Amém."},
+
+{id:"salmo",ref:"Sl 128(127); Sl 127(126),1-3",t:"Feliz a casa que teme o Senhor",tema:"Espera de um filho",
+sin:"Se o Senhor não constrói a casa, em vão trabalham os que a constroem; os filhos são herança que vem do Senhor. Feliz quem teme o Senhor: tua esposa será como videira fecunda no interior da tua casa, e teus filhos como brotos de oliveira ao redor da tua mesa.",
+ctx:[["Cânticos de peregrinação","Os dois salmos pertencem aos “cânticos das subidas” (Sl 120–134), cantados por famílias peregrinas a caminho de Jerusalém.","Bíblia de Jerusalém, nota ao Sl 120."],
+["Videira e oliveira","Eram plantas típicas da terra de Israel, símbolos de fecundidade, de alegria e de permanência: a oliveira vive por séculos.","King e Stager 2001."],
+["“Casa” é edifício e família","Em hebraico, bayit significa a construção e também a família ou a descendência (cf. 2Sm 7,11-16).","HALOT, s.v. bayit."],
+["O salmo de Amoris Laetitia","O papa Francisco abre a exortação sobre a família com uma meditação sobre o Sl 128.","Amoris Laetitia 8–30."]],
+q:["O que significa, para nós, deixar o Senhor “construir a casa”?","Em que estamos “trabalhando em vão”, só com nossas forças?","Como imaginamos a nossa mesa daqui a alguns anos?"],
+gesto:"Rezem o Sl 128 antes de uma refeição esta semana.",
+or:"Senhor, constrói tu a nossa casa. Faze-a fecunda como a videira e firme como a oliveira. Que à nossa mesa nunca falte a tua bênção. Amém."},
+
+{id:"cana",ref:"Jo 2,1-11",t:"Bodas em Caná",tema:"Amor",
+sin:"Numa festa de casamento em Caná da Galileia, com Jesus, sua mãe e os discípulos, o vinho acaba. Maria diz a Jesus: “Eles não têm mais vinho”, e aos serventes: “Fazei o que ele vos disser”. Jesus manda encher seis talhas de pedra com água, que se torna vinho, e do melhor. É o primeiro de seus sinais.",
+ctx:[["Como era um casamento judeu","Havia duas etapas: o noivado, já com valor jurídico, e depois a condução da noiva à casa do noivo, com festa que podia durar vários dias (cf. Jz 14,12; Mt 25,1-13).","Brown 1966; de Vaux 1961."],
+["Faltar vinho era vergonha","A hospitalidade era questão de honra para a família que oferecia a festa. Ficar sem vinho seria uma humilhação pública para os noivos.","Brown 1966; Keener 2014."],
+["Por que talhas de pedra","Segundo a lei de pureza judaica, recipientes de pedra não contraíam impureza ritual. A arqueologia encontrou muitos deles na Galileia e na Judeia do séc. I.","Magness 2011."],
+["Uma abundância enorme","Cada talha levava “duas ou três medidas” (metretas de cerca de 39 litros): de 80 a 120 litros cada, uns 500 a 700 litros no total.","Brown 1966."],
+["A Igreja e Caná","A Igreja vê na presença de Jesus em Caná a confirmação da bondade do matrimônio e o anúncio de que ele seria sinal da presença de Cristo.","CIC 1613."]],
+q:["“Eles não têm mais vinho”: o que se esgotou entre nós ultimamente?","Levamos isso a Jesus, também pela intercessão de Maria?","Qual “água” comum do nosso dia pode virar vinho se fizermos o que ele diz?"],
+gesto:"Escolham uma rotina simples da semana (o jantar, a volta do trabalho) e façam dela um momento de festa.",
+or:"Senhor Jesus, que estiveste em Caná, vem à nossa casa. Quando o vinho faltar, que Maria nos lembre de fazer o que nos disseres. Amém."},
+
+{id:"jose",ref:"Mt 1,18-25",t:"José, homem justo",tema:"Espera de um filho",
+sin:"Maria, noiva de José, está grávida por obra do Espírito Santo antes de irem morar juntos. José, homem justo, decide deixá-la em segredo, para não expô-la. Em sonho, um anjo lhe diz para não temer receber Maria; ela dará à luz um filho, a quem ele chamará Jesus. José desperta e faz como o anjo mandou.",
+ctx:[["O noivado já era vínculo","No judaísmo do séc. I, o noivado (erusin) já tornava os noivos marido e mulher perante a lei; rompê-lo exigia divórcio. A mudança para a casa do marido vinha depois, até cerca de um ano mais tarde para uma jovem (Mishná, Ketubot 5,2).","Brown, The Birth of the Messiah, 1993."],
+["Casamento cedo","As moças costumavam ser prometidas muito jovens, por volta dos 12 ou 13 anos.","Brown, The Birth of the Messiah, 1993."],
+["A justiça de José","A Lei previa penas severas em caso de suspeita de infidelidade (Dt 22,20-21). José, “justo”, escolhe não expor Maria publicamente.","Brown 1993; Bíblia de Jerusalém, nota a Mt 1,19."],
+["O nome Jesus","Yeshua significa “YHWH salva”, e o anjo explica: ele salvará o seu povo (1,21).","HALOT; Mt 1,21."]],
+q:["José decide em silêncio e depois confia. Como lidamos com planos que não saem como imaginávamos?","Que medos precisamos ouvir Deus dizer “não temas” sobre a família que sonhamos?","Como protegemos a dignidade um do outro diante dos outros?"],
+gesto:"Peçam a intercessão de São José pela família que querem formar.",
+or:"São José, homem justo e silencioso, ensina-nos a acolher os planos de Deus mesmo quando mudam os nossos. Guarda a nossa casa como guardaste Maria e Jesus. Amém."},
+
+{id:"isabel",ref:"Lc 1,5-25.57-66",t:"Isabel e Zacarias",tema:"Espera de um filho",
+sin:"Zacarias, sacerdote, e Isabel são justos diante de Deus, mas não têm filhos e já são idosos. Durante seu turno no Templo, Zacarias recebe a sorte de oferecer o incenso e ouve do anjo que Isabel terá um filho, João. Ele duvida e fica mudo. Isabel concebe e diz que o Senhor tirou a sua humilhação. No nascimento, Zacarias escreve: “Seu nome é João”.",
+ctx:[["Turnos sacerdotais","Os sacerdotes se dividiam em 24 turnos (1Cr 24,7-18); o de Abias, de Zacarias, era o oitavo. Cada turno servia no Templo uma semana de cada vez.","Fitzmyer 1981."],
+["Uma honra única","A tradição rabínica conta que o incenso era confiado por sorteio (Mishná, Tamid 5,2) e que nenhum sacerdote o oferecia duas vezes na vida (Talmud, Yoma 26a).","Fitzmyer 1981."],
+["Justos, e ainda assim esperando","Lucas sublinha que eram irrepreensíveis (1,6): a esterilidade não é castigo. A frase de Isabel ecoa a de Raquel (Gn 30,23).","Brown, The Birth of the Messiah, 1993."],
+["Nomes que contam a história","Zacarias significa “o Senhor se lembrou”; Isabel (Elisheva) tem o nome da esposa de Aarão (Ex 6,23); João (Yoḥanan) quer dizer “o Senhor fez graça”.","HALOT; Brown 1993."]],
+q:["Zacarias e Isabel eram justos e mesmo assim esperaram. Como afastar a culpa da nossa espera?","Em que momentos a dúvida nos deixou “mudos”, sem conseguir rezar?","Que graça já recebemos que merece ser nomeada e agradecida?"],
+gesto:"Escrevam juntos três graças recebidas como casal desde o casamento.",
+or:"Deus que te lembraste de Zacarias e Isabel, lembra-te de nós. Livra-nos da culpa e da dúvida, e abre a nossa boca para o louvor. Amém."},
+
+{id:"uniu",ref:"Mc 10,2-12",t:"O que Deus uniu",tema:"Aliança",
+sin:"Fariseus perguntam a Jesus se é lícito ao marido repudiar a esposa. Ele lembra que Moisés o permitiu pela dureza do coração, mas que no princípio Deus os fez homem e mulher, e os dois serão uma só carne. Portanto, o que Deus uniu, o homem não separe.",
+ctx:[["O debate da época","Dt 24,1 permitia o repúdio por “algo vergonhoso”. A escola de Shammai o restringia à imoralidade; a de Hillel o aceitava por qualquer motivo, “até se ela estragar a comida”; Rabi Aqiba, até se ele achar outra mais bonita (Mishná, Gittin 9,10).","Meier 2009."],
+["Jesus volta ao princípio","Em vez de entrar na disputa sobre Dt 24, Jesus remete a Gn 1,27 e 2,24.","CIC 1614."],
+["O mundo romano","No direito romano a mulher também podia pedir o divórcio; por isso Marcos acrescenta o caso da mulher (10,12), pensando em leitores do mundo greco-romano.","Brown 1997; Meier 2009."],
+["Proteção da mulher","A mulher repudiada ficava socialmente vulnerável. A palavra de Jesus também a protegia.","Keener 2014."]],
+q:["O que, no dia a dia, fortalece a nossa aliança?","Onde a “dureza do coração” aparece em nós?","Logo depois deste trecho, Jesus acolhe as crianças (10,13-16). Que lugar queremos dar aos filhos que desejamos?"],
+gesto:"Releiam juntos as promessas do seu casamento.",
+or:"Senhor, tu nos uniste: guarda o que começaste. Amolece a dureza do nosso coração e renova a cada dia a nossa aliança. Amém."},
+
+{id:"efesios",ref:"Ef 5,21-33",t:"Amar como Cristo amou",tema:"Amor",
+sin:"Sujeitem-se uns aos outros no temor de Cristo. Paulo fala às esposas e aos maridos; destes pede que amem as esposas como Cristo amou a Igreja e se entregou por ela, e como amam o próprio corpo. Cita Gênesis, “os dois serão uma só carne”, e conclui: este mistério é grande, refiro-me a Cristo e à Igreja.",
+ctx:[["Os “códigos domésticos”","Textos sobre o governo da casa (marido e esposa, pais e filhos, senhores e escravos) eram comuns na ética greco-romana, desde a Política de Aristóteles (livro I).","Lincoln 1990."],
+["A novidade cristã","O trecho começa com a submissão mútua (5,21), e o que se pede ao marido é amar até dar a vida, como Cristo.","Lincoln 1990; Amoris Laetitia 156."],
+["Mistério e sacramento","A palavra grega mystērion (5,32) foi traduzida na Vulgata latina por sacramentum. A Igreja vê aqui o fundamento do matrimônio como sacramento.","CIC 1616–1617."],
+["Autoria debatida","Muitos estudiosos consideram Efésios obra de um discípulo de Paulo (c. 80–90 d.C.); manuscritos antigos não trazem “em Éfeso” em 1,1.","Brown 1997; Lincoln 1990."]],
+q:["O que significa, em coisas concretas, “entregar-se” pelo outro nesta semana?","Como vivemos a submissão mútua: ceder, escutar, servir?","Como o nosso amor pode ser sinal do amor de Cristo para quem nos vê?"],
+gesto:"Cada um assume, sem anunciar, uma tarefa da casa que normalmente é do outro.",
+or:"Cristo, que te entregaste pela Igreja, ensina-nos a nos entregar um ao outro. Que o nosso amor seja sinal do teu, grande mistério de comunhão. Amém."},
+
+{id:"amor",ref:"1Cor 13,4-7",t:"O amor é paciente",tema:"Amor",
+sin:"O amor é paciente e prestativo; não tem inveja, não se vangloria, não se ensoberbece; não busca o próprio interesse, não se irrita, não guarda rancor. Tudo desculpa, tudo crê, tudo espera, tudo suporta.",
+ctx:[["Corinto, cidade de passagem","Colônia romana refundada por Júlio César em 44 a.C., porto comercial movimentado. Paulo escreve de Éfeso (16,8), por volta de 54–55 d.C.","Brown 1997."],
+["Um hino no meio de uma briga","A comunidade disputava quais dons espirituais eram superiores (caps. 12–14). Paulo coloca o elogio do amor (agápē) no meio da discussão: sem amor, nenhum dom vale.","Brown 1997."],
+["Um casal ao lado de Paulo","Áquila e Prisca, casal que trabalhava com Paulo, mandam saudações nesta carta (16,19; cf. At 18,2-3.26).","1Cor 16,19."],
+["Lido verso a verso","O papa Francisco comenta cada expressão deste hino aplicando-a à vida conjugal.","Amoris Laetitia 90–119."]],
+q:["Qual característica do amor está mais difícil para nós neste momento?","Existe algum rancor guardado que precisamos entregar?","“Tudo espera”: como esse verso ilumina o nosso desejo de ter filhos?"],
+gesto:"Escolham uma das expressões do hino como lema da semana e a coloquem na geladeira.",
+or:"Deus, que és amor, faze-nos pacientes e bondosos um com o outro. Ensina-nos a tudo desculpar, tudo crer, tudo esperar, tudo suportar. Amém."}
+];
+
+/* ============ FOTOS DA VIAGEM ============ */
+const IMG={gn1:["dbx-869","Lago no norte da Itália"],gn2:["dbx-822","Nós dois à beira do lago, norte da Itália"],sara:["icloud-447","A cúpula de São Pedro iluminada, vista à noite em Roma"],rebeca:["dbx-252","Caminho de ciprestes na Toscana"],raquel:["dbx-580","Entre as videiras, na Toscana"],rute:["dbx-604","Nós dois no vinhedo, na Toscana"],ana:["dbx-412","Igreja no campo, na Toscana"],tobias:["icloud-513","Interior do Panteão, em Roma, hoje igreja dedicada a Santa Maria e aos Mártires"],cantico:["icloud-515","Sob a cúpula do Panteão, em Roma"],salmo:["dbx-522","Nós dois diante dos vinhedos, na Toscana"],cana:["dbx-463","Tonéis de vinho numa adega italiana"],jose:["dbx-980","Fachada de igreja românica, norte da Itália"],isabel:["dbx-73","Diante de uma cúpula de Roma ao entardecer"],uniu:["dbx-1036","Nós dois diante do Duomo de Milão"],efesios:["dbx-115","Um brinde ao entardecer, em Roma"],amor:["dbx-40","Nós dois na Praça de São Pedro, Vaticano"]};
+const GAL=[["icloud-453","Praça de São Pedro, Vaticano"],["icloud-457","Fachada da Basílica de São Pedro"],["icloud-489","Jardins do Vaticano, com a cúpula de São Pedro"],["icloud-445","São Pedro iluminado, vista noturna de Roma"],["dbx-100","Entardecer em Roma"],["icloud-431","Fontana di Trevi, Roma"],["dbx-7","Roma antiga"],["icloud-405","Campanário de Giotto e Duomo, Florença"],["dbx-174","Fachada do Duomo de Florença"],["dbx-345","Ciprestes da Toscana"],["dbx-640","San Gimignano, Toscana"],["dbx-632","Castelo medieval à noite"],["dbx-44","Praça de São Pedro, Vaticano"]];
+
+/* ============ DADOS: 73 LIVROS ============ */
+/* [abreviação, nome, nome original, origem do nome, contexto, casal, id leitura, deuterocanônico] */
+const G=[
+["Antigo Testamento · Pentateuco","A Torá (“instrução”, “lei”) judaica: os cinco livros atribuídos pela tradição a Moisés.",[
+["Gn","Gênesis","Hebr. Bereshit","“No princípio”, primeira palavra do livro. O nome em português vem do grego Génesis, “origem”, da tradução dos Setenta (LXX).","Reúne tradições muito antigas sobre as origens e os patriarcas. A redação final do Pentateuco é geralmente situada no período persa (sécs. VI–V a.C.).","Criação do homem e da mulher (1–2) e os casais patriarcais: Abraão e Sara, Isaac e Rebeca, Jacó e Raquel.","gn1"],
+["Ex","Êxodo","Hebr. Shemot","“Nomes”, das palavras iniciais. Êxodo vem do grego éxodos, “saída”.","Libertação do Egito e aliança no Sinai, eixo da fé de Israel.","Deus como esposo que faz aliança com seu povo, imagem retomada pelos profetas."],
+["Lv","Levítico","Hebr. Wayyiqra","“E chamou”. Levítico vem do latim Leviticus, “livro dos levitas”, por tratar do culto.","Leis de sacrifícios, pureza e santidade; os caps. 17–26 são chamados de “Lei de Santidade”.",""],
+["Nm","Números","Hebr. Bemidbar","“No deserto”. O grego Arithmoí, “números”, alude aos recenseamentos dos caps. 1 e 26.","A caminhada de Israel pelo deserto entre o Sinai e Canaã.",""],
+["Dt","Deuteronômio","Hebr. Devarim","“Palavras”. Do grego Deuteronómion, “segunda lei”, como a LXX traduziu Dt 17,18 (“cópia desta lei”).","Discursos de Moisés. A maioria dos estudiosos o liga à reforma do rei Josias (622 a.C., 2Rs 22–23).","O Shemá (6,4-9), oração para ensinar em casa; 24,1 está na origem do debate sobre o divórcio no tempo de Jesus.","uniu"]]],
+["Antigo Testamento · Livros históricos","Da entrada em Canaã até a época dos Macabeus.",[
+["Js","Josué","Hebr. Yehoshua","“O Senhor salva”, mesmo nome que Jesus (Yeshua).","Primeiro livro da chamada História Deuteronomista (hipótese de M. Noth, 1943), que vai de Josué a 2 Reis.","“Eu e a minha casa serviremos ao Senhor” (24,15)."],
+["Jz","Juízes","Hebr. Shofetim","“Juízes”, líderes carismáticos que libertavam as tribos.","Período anterior à monarquia, aproximadamente 1200–1050 a.C.","O banquete de casamento de Sansão durou sete dias (14,12)."],
+["Rt","Rute","Hebr. Rut","Nome da protagonista moabita; etimologia incerta.","Ambientado no tempo dos Juízes; a data de composição é debatida (monarquia ou pós-exílio).","Fidelidade, levirato e resgate; casamento de Rute e Booz, antepassados de Davi.","rute"],
+["1Sm","1 Samuel","Hebr. Shemu’el","O texto explica o nome com um jogo de palavras (“pedi-o ao Senhor”, 1,20); filologicamente é entendido como “nome de Deus” ou “Deus ouviu”. Na LXX, 1–2 Samuel e 1–2 Reis formam os “quatro livros dos Reinos”.","Transição dos juízes para a monarquia: Samuel, Saul e o jovem Davi (c. séc. XI a.C.).","Ana e Elcana e a oração por um filho (cap. 1).","ana"],
+["2Sm","2 Samuel","Hebr. Shemu’el","Continuação de 1 Samuel.","Reinado de Davi (c. séc. X a.C.).","A promessa de uma “casa”, isto é, uma descendência, a Davi (cap. 7)."],
+["1Rs","1 Reis","Hebr. Melakhim","“Reis”. Na LXX, 3 Reinos.","De Salomão à divisão do reino (c. 930 a.C.) e aos profetas Elias e Eliseu.",""],
+["2Rs","2 Reis","Hebr. Melakhim","“Reis”. Na LXX, 4 Reinos.","Até a queda de Samaria (722 a.C.) e de Jerusalém (587/586 a.C.).",""],
+["1Cr","1 Crônicas","Hebr. Divrê hayyamim","“Os fatos dos dias”. A LXX o chamou Paralipómena, “coisas omitidas”; o nome Crônicas vem de São Jerônimo.","Releitura da história centrada em Davi e no Templo, escrita no período persa (c. séc. IV a.C.).",""],
+["2Cr","2 Crônicas","Hebr. Divrê hayyamim","Continuação de 1 Crônicas.","De Salomão ao edito de Ciro (538 a.C.).",""],
+["Esd","Esdras","Hebr. ‘Ezra’","“Ajuda”, forma abreviada de Azarias, “o Senhor ajudou”.","Retorno do exílio e restauração da comunidade (séc. V a.C.).","A questão dos casamentos com estrangeiras (caps. 9–10)."],
+["Ne","Neemias","Hebr. Neḥemyah","“O Senhor consola”.","Reconstrução das muralhas de Jerusalém (séc. V a.C.).",""],
+["Tb","Tobias","Gr. Tōbit / Tōbias; hebr. Tobiyyah","“O Senhor é bom”.","Narrativa da diáspora, escrita c. séc. III–II a.C.; fragmentos aramaicos e hebraicos em Qumran.","O casamento de Tobias e Sara e sua oração de núpcias (8,4-9).","tobias",1],
+["Jt","Judite","Hebr. Yehudit","“Judia”.","Narrativa didática do período asmoneu (séc. II a.C.).","",0,1],
+["Est","Ester","Hebr. Ester; nome hebraico Hadassa","Nome provavelmente persa, ligado a “estrela” (ou à deusa Ishtar, hipótese debatida); Hadassa significa “murta” (2,7).","Diáspora no império persa; origem da festa de Purim. As partes gregas são deuterocanônicas.",""],
+["1Mc","1 Macabeus","Gr. Makkabaíōn A’","“Macabeu”, apelido de Judas, provavelmente do aramaico maqqaba, “martelo”.","Revolta contra Antíoco IV (167–164 a.C.); escrito c. 100 a.C.","",0,1],
+["2Mc","2 Macabeus","Gr. Makkabaíōn B’","Mesmo nome.","Resumo da obra de Jasão de Cirene, escrito em grego.","A mãe e os sete filhos (cap. 7): fé transmitida em família.",0,1]]],
+["Antigo Testamento · Livros sapienciais","Poesia e sabedoria de Israel.",[
+["Jó","Jó","Hebr. ’Iyyov","Etimologia incerta.","Diálogo poético sobre o sofrimento do justo, provavelmente pós-exílico.","O diálogo de Jó com sua esposa na dor (2,9-10)."],
+["Sl","Salmos","Hebr. Tehillim","“Louvores”. Salmo vem do grego psalmós, canto acompanhado de instrumento de cordas (psállō, “tanger”).","150 orações compostas ao longo de séculos. A numeração hebraica e a grega diferem em uma unidade na maior parte do livro.","Sl 127(126) e 128(127): a casa, os filhos, a mesa da família.","salmo"],
+["Pr","Provérbios","Hebr. Mishlê","Plural de mashal, “sentença, comparação”.","Coleções da época monárquica à pós-exílica.","O elogio da mulher forte (31,10-31) e a alegria com a esposa da juventude (5,18)."],
+["Ecl","Eclesiastes","Hebr. Qohelet","“Aquele que reúne a assembleia” (qahal), traduzido em grego por Ekklēsiastḗs.","Reflexão sobre o sentido da vida, c. séc. III a.C.","“Melhor dois do que um… o cordão triplo não se rompe facilmente” (4,9-12)."],
+["Ct","Cântico dos Cânticos","Hebr. Shir hashirim","Superlativo hebraico: “o cântico por excelência”.","Poesia amorosa com paralelos nos cantos de amor egípcios; data debatida.","O amor entre o amado e a amada, “forte como a morte” (8,6).","cantico"],
+["Sb","Sabedoria","Gr. Sophía Salōmṓnos","“Sabedoria de Salomão”, atribuição literária.","Escrito em grego, provavelmente em Alexandria, no séc. I a.C.","",0,1],
+["Eclo","Eclesiástico (Sirácida)","Hebr. Ben Sira","Lat. Ecclesiasticus, “livro da Igreja”, por seu uso na catequese antiga.","Escrito c. 180 a.C. e traduzido ao grego pelo neto do autor (prólogo, c. 132 a.C.). Fragmentos hebraicos foram achados na Guenizá do Cairo e em Massada.","O elogio da boa esposa (26,1-4.13-16).",0,1]]],
+["Antigo Testamento · Livros proféticos","Os profetas falam em nome de Deus em momentos de crise; vários usam a imagem do casamento para a aliança.",[
+["Is","Isaías","Hebr. Yesha‘yahu","“O Senhor é salvação”.","Profeta do séc. VIII a.C. em Jerusalém (caps. 1–39); os caps. 40–55 vêm do exílio e 56–66 do pós-exílio.","“Como o jovem desposa a donzela… assim teu Deus se alegrará contigo” (62,4-5)."],
+["Jr","Jeremias","Hebr. Yirmeyahu","Etimologia incerta (talvez “o Senhor exalta”).","Atuou de c. 627 a 586 a.C., até a queda de Jerusalém.","Aos exilados: “casai-vos e gerai filhos e filhas” (29,6); a nova aliança (31,31)."],
+["Lm","Lamentações","Hebr. ’Ekhah","“Como!”, primeira palavra. Em grego Thrēnoi, “lamentos”.","Poemas acrósticos sobre a destruição de Jerusalém (587 a.C.).",""],
+["Br","Baruc","Hebr. Barukh","“Abençoado”; secretário de Jeremias (Jr 36).","Composição tardia (sécs. II–I a.C.); inclui a Carta de Jeremias (cap. 6).","",0,1],
+["Ez","Ezequiel","Hebr. Yeḥezqe’l","“Deus fortalece”.","Sacerdote exilado na Babilônia (593–571 a.C.).","A alegoria nupcial de Jerusalém (cap. 16) e a morte da esposa do profeta (24,15-18)."],
+["Dn","Daniel","Hebr. Daniyye’l","“Deus é meu juiz”.","Forma final durante a perseguição de Antíoco IV (c. 167–164 a.C.); partes gregas são deuterocanônicas (3,24-90; 13–14).","Susana, modelo de fidelidade conjugal (cap. 13)."],
+["Os","Oseias","Hebr. Hoshea‘","“Salvação”.","Reino do Norte, séc. VIII a.C.","O casamento do profeta como imagem do amor fiel de Deus: “eu te desposarei para sempre” (2,21-22; em algumas Bíblias 2,19-20)."],
+["Jl","Joel","Hebr. Yo’el","“O Senhor é Deus”.","Data incerta, provavelmente pós-exílica.","Até o noivo e a noiva são chamados à penitência comunitária (2,16)."],
+["Am","Amós","Hebr. ‘Amos","Ligado ao verbo ‘amas, “carregar”.","Pastor de Técua que pregou no Norte (séc. VIII a.C.) contra a injustiça social.",""],
+["Ab","Abdias","Hebr. ‘Ovadyah","“Servo do Senhor”.","Oráculo contra Edom após 587 a.C.; o livro mais curto do Antigo Testamento.",""],
+["Jn","Jonas","Hebr. Yonah","“Pomba”.","Narrativa pós-exílica sobre a misericórdia de Deus para com todos os povos.",""],
+["Mq","Miqueias","Hebr. Mikhah","Forma breve de Mikhayahu, “Quem é como o Senhor?”.","Judá, séc. VIII a.C.","“Praticar a justiça, amar a misericórdia, caminhar humildemente com Deus” (6,8)."],
+["Na","Naum","Hebr. Naḥum","“Consolo”.","Anuncia a queda de Nínive (612 a.C.).",""],
+["Hab","Habacuc","Hebr. Ḥavaqquq","Talvez do acádio hambaququ, nome de uma planta (hipótese).","Fim do séc. VII a.C.","“O justo viverá por sua fidelidade” (2,4)."],
+["Sf","Sofonias","Hebr. Tsefanyah","“O Senhor protegeu”.","Tempo do rei Josias (séc. VII a.C.).","“Ele exultará de alegria por ti, renovará seu amor” (3,17)."],
+["Ag","Ageu","Hebr. Ḥaggay","Ligado a ḥag, “festa”: “festivo”.","520 a.C., reconstrução do Templo.",""],
+["Zc","Zacarias","Hebr. Zekharyah","“O Senhor se lembrou”.","Caps. 1–8 de 520–518 a.C.; caps. 9–14 posteriores.",""],
+["Ml","Malaquias","Hebr. Mal’akhi","“Meu mensageiro”.","Séc. V a.C., comunidade pós-exílica.","“A mulher da tua juventude… é tua companheira e a mulher da tua aliança” (2,14-16)."]]],
+["Novo Testamento · Evangelhos e Atos","“Evangelho” vem do grego euangélion, “boa notícia”.",[
+["Mt","Mateus","Gr. Kata Maththaion","Mattityahu, “dom do Senhor”.","Escrito c. 80–90 d.C. para uma comunidade de origem judaica, talvez em Antioquia.","José, o justo (1,18-25) e o ensinamento sobre o matrimônio (19,3-9).","jose"],
+["Mc","Marcos","Gr. Kata Markon","Nome latino Marcus. Papias (citado por Eusébio, Hist. Ecl. III,39) liga Marcos à pregação de Pedro.","Geralmente datado c. 65–70 d.C.; para a maioria dos estudiosos é o evangelho mais antigo.","“O que Deus uniu, o homem não separe” (10,9).","uniu"],
+["Lc","Lucas","Gr. Kata Loukan","Loukas, forma grega de um nome latino (Lucius ou Lucanus).","C. 80–90 d.C.; o mesmo autor escreveu Atos (Lc 1,1-4; At 1,1).","Isabel e Zacarias; a Anunciação e a Visitação (cap. 1).","isabel"],
+["Jo","João","Gr. Kata Iōannēn","Yoḥanan, “o Senhor fez graça”.","Forma final c. 90–100 d.C.","As bodas de Caná (2,1-11).","cana"],
+["At","Atos dos Apóstolos","Gr. Práxeis Apostólōn","“Atos (feitos) dos apóstolos”.","Continuação de Lucas: da Ascensão à chegada de Paulo a Roma.","Priscila e Áquila, casal que acolhe e evangeliza junto (18,2-3.26)."]]],
+["Novo Testamento · Cartas de Paulo","Treze cartas com o nome de Paulo; para várias, a autoria é debatida.",[
+["Rm","Romanos","Gr. Pros Rōmaious","“Aos romanos”.","Escrita de Corinto c. 57–58 d.C.","Saudação a Prisca e Áquila (16,3)."],
+["1Cor","1 Coríntios","Gr. Pros Korinthious A’","Corinto, colônia romana refundada em 44 a.C.","Escrita de Éfeso c. 54–55 d.C.","O matrimônio (cap. 7) e o hino ao amor (cap. 13).","amor"],
+["2Cor","2 Coríntios","Gr. Pros Korinthious B’","Mesma comunidade.","C. 55–56 d.C.; possivelmente reúne mais de uma carta.",""],
+["Gl","Gálatas","Gr. Pros Galatas","Galácia, região da Ásia Menor habitada por povos de origem celta.","Data debatida, c. 50–55 d.C.","“Já não há homem nem mulher, todos sois um em Cristo” (3,28)."],
+["Ef","Efésios","Gr. Pros Ephesious","Éfeso, grande cidade da Ásia Menor.","Muitos a consideram de um discípulo de Paulo (c. 80–90 d.C.); manuscritos antigos não trazem “em Éfeso” (1,1).","Esposos que se amam como Cristo e a Igreja (5,21-33).","efesios"],
+["Fl","Filipenses","Gr. Pros Philippēsious","Filipos, cidade fundada por Filipe II da Macedônia.","Escrita da prisão, c. 54–62 d.C.","Humildade e cuidado com os interesses do outro (2,3-4)."],
+["Cl","Colossenses","Gr. Pros Kolossaeis","Colossas, cidade da Frígia.","Autoria debatida.","Código doméstico e virtudes da vida em comum (3,12-21)."],
+["1Ts","1 Tessalonicenses","Gr. Pros Thessalonikeis A’","Tessalônica, nome da meia-irmã de Alexandre Magno.","C. 50–51 d.C., o escrito mais antigo do Novo Testamento.","Viver o corpo em santidade e respeito (4,3-8)."],
+["2Ts","2 Tessalonicenses","Gr. Pros Thessalonikeis B’","Mesma comunidade.","Autoria debatida.",""],
+["1Tm","1 Timóteo","Gr. Pros Timotheon A’","Timótheos, “aquele que honra a Deus”.","Uma das cartas pastorais; autoria debatida (fim do séc. I).",""],
+["2Tm","2 Timóteo","Gr. Pros Timotheon B’","Mesmo destinatário.","Carta pastoral.","A fé transmitida pela avó Loide e pela mãe Eunice (1,5)."],
+["Tt","Tito","Gr. Pros Titon","Nome do colaborador de Paulo.","Carta pastoral.",""],
+["Fm","Filêmon","Gr. Pros Philēmona","Philēmōn, “afetuoso”.","Bilhete pessoal sobre o escravo Onésimo.","Ápia, citada no v. 2, é talvez esposa de Filêmon (hipótese): uma comunidade reunida numa casa de família."]]],
+["Novo Testamento · Cartas católicas","Cartas dirigidas à Igreja em geral (katholikós, “universal”).",[
+["Hb","Hebreus","Gr. Pros Hebraious","“Aos hebreus”.","Autor anônimo; para a maioria dos estudiosos não é de Paulo.","“Seja o matrimônio honrado por todos” (13,4)."],
+["Tg","Tiago","Gr. Iakōbou","Iakōbos, forma grega de Ya‘aqov (Jacó).","Atribuída a Tiago, “irmão do Senhor”; data debatida.",""],
+["1Pd","1 Pedro","Gr. Petrou A’","Petros, “pedra”, tradução do aramaico Kefa.","Data e autoria debatidas (c. 70–90 d.C.).","Esposos “coerdeiros da graça da vida” (3,7)."],
+["2Pd","2 Pedro","Gr. Petrou B’","Mesmo nome.","Para muitos, o último escrito do Novo Testamento (c. 100–125 d.C.).",""],
+["1Jo","1 João","Gr. Iōannou A’","Yoḥanan.","Ligada à tradição joanina, fim do séc. I.","“Deus é amor” (4,7-21)."],
+["2Jo","2 João","Gr. Iōannou B’","Yoḥanan.","Dirigida “à senhora eleita”, provavelmente uma comunidade.",""],
+["3Jo","3 João","Gr. Iōannou G’","Yoḥanan.","Bilhete a Gaio.",""],
+["Jd","Judas","Gr. Iouda","Yehudah, “louvado”.","Cita o livro de 1 Henoc (vv. 14-15).",""]]],
+["Novo Testamento · Apocalipse","Linguagem simbólica de esperança em tempo de perseguição.",[
+["Ap","Apocalipse","Gr. Apokálypsis Iōannou","Apokálypsis, “revelação, desvelamento”.","C. 95 d.C., sob Domiciano, segundo Ireneu (Contra as Heresias V,30,3).","As bodas do Cordeiro (19,7-9) e a cidade santa como noiva adornada (21,2)."]]]
+];
+
+/* ============ CALENDÁRIO LITÚRGICO (Brasil) ============ */
+const D=(y,m,d)=>new Date(y,m-1,d,12),add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12),
+diff=(a,b)=>Math.round((a-b)/864e5),same=(a,b)=>diff(a,b)===0,sunBefore=d=>add(d,-d.getDay()),
+firstSun=(y,m,d)=>{let x=D(y,m,d);while(x.getDay())x=add(x,1);return x};
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return D(y,mo,da)}
+function adv1(y){const x=D(y,12,25),w=x.getDay();return add(x,-(w===0?7:w)-21)}
+const epiph=y=>firstSun(y,1,2),bapt=y=>{const e=epiph(y);return e.getDate()>=7?add(e,1):add(e,7)};
+const DN=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"],
+MN=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const COL={roxo:"#5e4a86",rosa:"#c46f93",branco:"#b8963e",verde:"#3d7a52",vermelho:"#a8332e"},
+COLS={roxo:"light-dark(#efeaf6,#221d2c)",rosa:"light-dark(#f8ebf1,#2c1e25)",branco:"light-dark(#f6f0e2,#26221a)",verde:"light-dark(#e8f2eb,#18241c)",vermelho:"light-dark(#f7e7e5,#2a1a19)"};
+const CNAME={roxo:"Roxo",rosa:"Rosa",branco:"Branco",verde:"Verde",vermelho:"Vermelho"};
+/* Evangelhos dos domingos */
+const ADV={A:["Mt 24,37-44","Mt 3,1-12","Mt 11,2-11","Mt 1,18-24"],B:["Mc 13,33-37","Mc 1,1-8","Jo 1,6-8.19-28","Lc 1,26-38"],C:["Lc 21,25-28.34-36","Lc 3,1-6","Lc 3,10-18","Lc 1,39-45"]};
+const ADVW=[null,[0,"Mt 8,5-11","Lc 10,21-24","Mt 15,29-37","Mt 7,21.24-27","Mt 9,27-31","Mt 9,35–10,1.5a.6-8"],[0,"Lc 5,17-26","Mt 18,12-14","Mt 11,28-30","Mt 11,11-15","Mt 11,16-19","Mt 17,10-13"],[0,"Mt 21,23-27","Mt 21,28-32","Lc 7,18b-23","Lc 7,24-30","Jo 5,33-36",null]];
+const DEC={17:"Mt 1,1-17",18:"Mt 1,18-24",19:"Lc 1,5-25",20:"Lc 1,26-38",21:"Lc 1,39-45",22:"Lc 1,46-56",23:"Lc 1,57-66",24:"Lc 1,67-79"};
+const QUA={A:["Mt 4,1-11","Mt 17,1-9","Jo 4,5-42","Jo 9,1-41","Jo 11,1-45","Mt 26,14–27,66"],B:["Mc 1,12-15","Mc 9,2-10","Jo 2,13-25","Jo 3,14-21","Jo 12,20-33","Mc 14,1–15,47"],C:["Lc 4,1-13","Lc 9,28b-36","Lc 13,1-9","Lc 15,1-3.11-32","Jo 8,1-11","Lc 22,14–23,56"]};
+const PAS={A:[0,"Jo 20,1-9","Jo 20,19-31","Lc 24,13-35","Jo 10,1-10","Jo 14,1-12","Jo 14,15-21"],B:[0,"Jo 20,1-9","Jo 20,19-31","Lc 24,35-48","Jo 10,11-18","Jo 15,1-8","Jo 15,9-17"],C:[0,"Jo 20,1-9","Jo 20,19-31","Jo 21,1-19","Jo 10,27-30","Jo 13,31-33a.34-35","Jo 14,23-29"]};
+const OCT=[0,"Mt 28,8-15","Jo 20,11-18","Lc 24,13-35","Lc 24,35-48","Jo 21,1-14","Mc 16,9-15"];
+const TC={A:"Jo 1,29-34|Mt 4,12-23|Mt 5,1-12a|Mt 5,13-16|Mt 5,17-37|Mt 5,38-48|Mt 6,24-34|Mt 7,21-27|Mt 9,9-13|Mt 9,36–10,8|Mt 10,26-33|Mt 10,37-42|Mt 11,25-30|Mt 13,1-23|Mt 13,24-43|Mt 13,44-52|Mt 14,13-21|Mt 14,22-33|Mt 15,21-28|Mt 16,13-20|Mt 16,21-27|Mt 18,15-20|Mt 18,21-35|Mt 20,1-16a|Mt 21,28-32|Mt 21,33-43|Mt 22,1-14|Mt 22,15-21|Mt 22,34-40|Mt 23,1-12|Mt 25,1-13|Mt 25,14-30",
+B:"Jo 1,35-42|Mc 1,14-20|Mc 1,21-28|Mc 1,29-39|Mc 1,40-45|Mc 2,1-12|Mc 2,18-22|Mc 2,23–3,6|Mc 3,20-35|Mc 4,26-34|Mc 4,35-41|Mc 5,21-43|Mc 6,1-6|Mc 6,7-13|Mc 6,30-34|Jo 6,1-15|Jo 6,24-35|Jo 6,41-51|Jo 6,51-58|Jo 6,60-69|Mc 7,1-8.14-15.21-23|Mc 7,31-37|Mc 8,27-35|Mc 9,30-37|Mc 9,38-43.45.47-48|Mc 10,2-16|Mc 10,17-30|Mc 10,35-45|Mc 10,46-52|Mc 12,28b-34|Mc 12,38-44|Mc 13,24-32",
+C:"Jo 2,1-11|Lc 1,1-4; 4,14-21|Lc 4,21-30|Lc 5,1-11|Lc 6,17.20-26|Lc 6,27-38|Lc 6,39-45|Lc 7,1-10|Lc 7,11-17|Lc 7,36–8,3|Lc 9,18-24|Lc 9,51-62|Lc 10,1-12.17-20|Lc 10,25-37|Lc 10,38-42|Lc 11,1-13|Lc 12,13-21|Lc 12,32-48|Lc 12,49-53|Lc 13,22-30|Lc 14,1.7-14|Lc 14,25-33|Lc 15,1-32|Lc 16,1-13|Lc 16,19-31|Lc 17,5-10|Lc 17,11-19|Lc 18,1-8|Lc 18,9-14|Lc 19,1-10|Lc 20,27-38|Lc 21,5-19"};
+for(const k in TC)TC[k]=TC[k].split("|");
+const BYC=(c,a,b,cc)=>({A:a,B:b,C:cc})[c];
+
+function lit(dt){
+  const y=dt.getFullYear(),A1=adv1(y),ly=dt>=A1?y+1:y,cy="CAB"[ly%3],par=ly%2?"I (ímpar)":"II (par)";
+  const E=easter(y),ash=add(E,-46),palm=add(E,-7),pent=add(E,49),ck=add(A1,-7),X=D(y,12,25),w=dt.getDay(),dn=DN[w],m=dt.getMonth()+1,d=dt.getDate();
+  let r={season:"",key:"",title:"",color:"verde",g:null,br:false};
+  if(dt>=A1&&dt<X){const wk=Math.floor(diff(dt,A1)/7)+1;r.season="Advento";r.key="advento";r.color="roxo";
+    if(w===0){r.title=wk+"º Domingo do Advento";r.g=ADV[cy][wk-1];if(wk===3)r.color="rosa"}
+    else if(d>=17){r.title=dn+", "+d+" de dezembro";r.g=DEC[d];r.sub="Féria privilegiada do Advento"}
+    else{r.title=dn+" da "+wk+"ª Semana do Advento";r.g=ADVW[wk]?ADVW[wk][w]:null}}
+  else if(dt>=X||dt<=bapt(y)){r.season="Tempo do Natal";r.key="natal";r.color="branco";r.title=dn+" do Tempo do Natal";
+    if(m===1&&dt>epiph(y))r.title=dn+" depois da Epifania"}
+  else if(dt<ash){const wk=Math.floor(diff(sunBefore(dt),sunBefore(bapt(y)))/7)+1;r.season="Tempo Comum";r.key="comum";
+    r.title=w===0?wk+"º Domingo do Tempo Comum":dn+" da "+wk+"ª Semana do Tempo Comum";if(w===0)r.g=TC[cy][wk-2]}
+  else if(dt<palm){r.season="Quaresma";r.key="quaresma";r.color="roxo";const s1=add(ash,4);
+    if(dt<s1)r.title=dn+" depois das Cinzas";else{const wk=Math.floor(diff(dt,s1)/7)+1;r.title=w===0?wk+"º Domingo da Quaresma":dn+" da "+wk+"ª Semana da Quaresma";if(w===0){r.g=QUA[cy][wk-1];if(wk===4)r.color="rosa"}}}
+  else if(dt<E){r.season="Semana Santa";r.key="santa";r.color="roxo";const k=diff(dt,palm);
+    r.title=["Domingo de Ramos e da Paixão do Senhor","Segunda-feira Santa","Terça-feira Santa","Quarta-feira Santa","Quinta-feira Santa · Ceia do Senhor","Sexta-feira Santa · Paixão do Senhor","Sábado Santo · Vigília Pascal"][k];
+    r.g=[QUA[cy][5],"Jo 12,1-11","Jo 13,21-33.36-38","Mt 26,14-25","Jo 13,1-15","Jo 18,1–19,42",BYC(cy,"Mt 28,1-10","Mc 16,1-7","Lc 24,1-12")][k];
+    r.color=["vermelho","roxo","roxo","roxo","branco","vermelho","branco"][k]}
+  else if(dt<=pent){const wk=Math.floor(diff(dt,E)/7)+1;r.season="Tempo Pascal";r.key="pascoa";r.color="branco";
+    if(wk===1){r.title=w===0?"Domingo da Páscoa da Ressurreição do Senhor":dn+" da Oitava da Páscoa";r.g=w===0?PAS[cy][1]:OCT[w]}
+    else{r.title=w===0?wk+"º Domingo da Páscoa":dn+" da "+wk+"ª Semana da Páscoa";if(w===0&&wk<=6)r.g=PAS[cy][wk]}}
+  else{const wk=34-Math.floor(diff(ck,sunBefore(dt))/7);r.season="Tempo Comum";r.key="comum";
+    r.title=w===0?wk+"º Domingo do Tempo Comum":dn+" da "+wk+"ª Semana do Tempo Comum";if(w===0&&wk<34)r.g=TC[cy][wk-2]}
+  /* Festas fixas (com regras de transferência no Brasil) */
+  const F=[],fx=(dd,t,g,c,br)=>F.push([dd,t,g,c,br]);
+  fx(D(y,1,1),"Santa Maria, Mãe de Deus","Lc 2,16-21","branco");
+  fx(D(y,2,2),"Apresentação do Senhor","Lc 2,22-40","branco");
+  let sj=D(y,3,19);if(sj>=palm&&sj<=add(E,7))sj=add(palm,-1);else if(sj.getDay()===0)sj=add(sj,1);
+  fx(sj,"São José, esposo da Virgem Maria","Mt 1,16.18-21.24a","branco");
+  let an=D(y,3,25);if(an>=palm&&an<=add(E,7))an=add(E,8);else if(an.getDay()===0)an=add(an,1);
+  fx(an,"Anunciação do Senhor","Lc 1,26-38","branco");
+  fx(D(y,6,24),"Natividade de São João Batista","Lc 1,57-66.80","branco");
+  fx(firstSun(y,6,29),"São Pedro e São Paulo, apóstolos","Mt 16,13-19","vermelho",1);
+  fx(D(y,8,6),"Transfiguração do Senhor",BYC(cy,"Mt 17,1-9","Mc 9,2-10","Lc 9,28b-36"),"branco");
+  fx(firstSun(y,8,15),"Assunção de Nossa Senhora","Lc 1,39-56","branco",1);
+  fx(D(y,9,14),"Exaltação da Santa Cruz","Jo 3,13-17","vermelho");
+  fx(D(y,10,12),"Nossa Senhora da Conceição Aparecida, padroeira do Brasil","Jo 2,1-11","branco");
+  const ts=firstSun(y,11,1);fx(ts,"Todos os Santos","Mt 5,1-12a","branco",1);
+  fx(same(ts,D(y,11,2))?D(y,11,3):D(y,11,2),"Comemoração de todos os fiéis defuntos",null,"roxo");
+  fx(D(y,11,9),"Dedicação da Basílica do Latrão","Jo 2,13-22","branco");
+  let im=D(y,12,8);if(im.getDay()===0)im=add(im,1);fx(im,"Imaculada Conceição de Nossa Senhora","Lc 1,26-38","branco");
+  if(D(y,12,12).getDay())fx(D(y,12,12),"Nossa Senhora de Guadalupe",null,"branco");
+  fx(X,"Natal do Senhor","Jo 1,1-18","branco");
+  fx(D(y,12,26),"Santo Estêvão, primeiro mártir","Mt 10,17-22","vermelho");
+  fx(D(y,12,27),"São João, apóstolo e evangelista","Jo 20,2-8","branco");
+  fx(D(y,12,28),"Santos Inocentes, mártires","Mt 2,13-18","vermelho");
+  /* Celebrações móveis (prevalecem) */
+  const hf=(()=>{for(let i=26;i<=31;i++)if(D(y,12,i).getDay()===0)return D(y,12,i);return D(y,12,30)})();
+  fx(hf,"Sagrada Família de Jesus, Maria e José",BYC(cy,"Mt 2,13-15.19-23","Lc 2,22-40","Lc 2,41-52"),"branco");
+  fx(epiph(y),"Epifania do Senhor","Mt 2,1-12","branco",1);
+  fx(bapt(y),"Batismo do Senhor",BYC(cy,"Mt 3,13-17","Mc 1,7-11","Lc 3,15-16.21-22"),"branco");
+  fx(ash,"Quarta-feira de Cinzas","Mt 6,1-6.16-18","roxo");
+  fx(add(E,42),"Ascensão do Senhor",BYC(cy,"Mt 28,16-20","Mc 16,15-20","Lc 24,46-53"),"branco",1);
+  fx(pent,"Domingo de Pentecostes","Jo 20,19-23","vermelho");
+  fx(add(pent,1),"Bem-aventurada Virgem Maria, Mãe da Igreja","Jo 19,25-34","branco");
+  fx(add(pent,7),"Santíssima Trindade",BYC(cy,"Jo 3,16-18","Mt 28,16-20","Jo 16,12-15"),"branco");
+  fx(add(pent,11),"Santíssimo Corpo e Sangue de Cristo",BYC(cy,"Jo 6,51-58","Mc 14,12-16.22-26","Lc 9,11b-17"),"branco");
+  fx(add(pent,19),"Sagrado Coração de Jesus",BYC(cy,"Mt 11,25-30","Jo 19,31-37","Lc 15,3-7"),"branco");
+  fx(ck,"Nosso Senhor Jesus Cristo, Rei do Universo",BYC(cy,"Mt 25,31-46","Jo 18,33b-37","Lc 23,35-43"),"branco");
+  for(const [dd,t,g,c,br] of F)if(same(dd,dt)){
+    const strong=w===0&&["advento","quaresma","santa","pascoa"].includes(r.key);
+    if(strong&&!/Ascensão|Pentecostes|Páscoa/.test(t))continue;
+    if(r.key==="santa"||(r.key==="pascoa"&&diff(dt,E)<7))continue;
+    r.cel=t;r.g=g;r.color=c;r.br=!!br}
+  r.cy=cy;r.par=par;r.ly=ly;return r}
+
+/* Ligação entre o Evangelho do dia e as leituras comentadas */
+const LINK=[["Jo 2,1-11","cana"],["Mc 10,2","uniu"],["Mt 19,3","uniu"],["Mt 1,18","jose"],["Mt 1,16","jose"],["Lc 1,5","isabel"],["Lc 1,57","isabel"]];
+
+const SEASON={
+advento:["Advento: o tempo da espera","A palavra vem do latim adventus, “chegada”. São quatro semanas de espera ativa pela vinda do Senhor. As figuras deste tempo são Isaías, João Batista, Isabel e Maria: gente que espera grávida de promessa. Para um casal que deseja um filho, o Advento ensina a esperar sem ansiedade, preparando a casa e o coração."],
+natal:["Natal: Deus se faz família","O Filho de Deus nasce numa família concreta, com José e Maria, num lugar pobre. A festa da Sagrada Família, no domingo depois do Natal, é um convite a olhar para a própria casa como lugar onde Deus quer habitar."],
+comum:["Tempo Comum: crescer no cotidiano","A cor verde fala de crescimento. Os domingos seguem a vida pública de Jesus num evangelho por ano (Mateus no ano A, Marcos no B, Lucas no C). É o tempo de deixar a fé moldar a rotina do casal: a mesa, o trabalho, o descanso."],
+quaresma:["Quaresma: voltar ao essencial","Quarenta dias de preparação para a Páscoa, com oração, jejum e caridade. Para o casal, é tempo de reconciliação: pedir e dar perdão, simplificar a vida, olhar juntos para quem precisa."],
+santa:["Semana Santa: o amor até o fim","Da entrada em Jerusalém à Vigília Pascal. Na Ceia, Jesus lava os pés dos discípulos: no casamento, servir é a linguagem do amor."],
+pascoa:["Tempo Pascal: vida nova","Cinquenta dias de alegria, da Páscoa a Pentecostes. Os evangelhos contam encontros com o Ressuscitado. É tempo de celebrar a vida e pedir o Espírito sobre a família que se forma."]};
+
+/* ============ UTILITÁRIOS ============ */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fromIso=s=>{const [a,b,c]=s.split("-").map(Number);return D(a,b,c)};
+const now=()=>{const t=new Date();return D(t.getFullYear(),t.getMonth()+1,t.getDate())};
+let cur=now();
+
+/* ============ TEXTO DO EVANGELHO ============ */
+let GOS=null,LEIT=null;const EVN={Mt:"São Mateus",Mc:"São Marcos",Lc:"São Lucas",Jo:"São João"};
+function loadGospels(){if(loadGospels.p)return loadGospels.p;return loadGospels.p=Promise.all([fetch("media/evangelhos.json").then(r=>r.json()),fetch("media/leituras.json").then(r=>r.json())]).then(([a,b])=>{GOS=a;LEIT=b}).catch(()=>{GOS=false})}
+/* Dias em que o Brasil celebra diferente do calendário de onde vêm as referências dos dias de semana */
+function brDiffers(dt){const y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate(),w=dt.getDay();return same(dt,add(easter(y),39))||(m===6&&d===29)||(m===8&&d===15)||(m===11&&d===1)||(m===1&&d===6)||(m===11&&w===4&&d>=22&&d<=28)}
+function parseRef(ref){const m=/^(Mt|Mc|Lc|Jo)\s+(.+)$/.exec(ref);if(!m)return null;const out=[];let partial=false;
+  for(const grp of m[2].split(";")){const g=/^\s*(\d+),(.+)$/.exec(grp);if(!g)return null;let c=+g[1];
+    for(const raw of g[2].split(".")){const it=raw.trim();if(/[a-c]/.test(it))partial=true;
+      let x=/^(\d+)[a-c]?[–-](\d+),(\d+)[a-c]?$/.exec(it);if(x){out.push([c,+x[1],+x[2],+x[3]]);c=+x[2];continue}
+      x=/^(\d+)[a-c]?(?:[-–](\d+)[a-c]?)?$/.exec(it);if(!x)return null;out.push([c,+x[1],c,+(x[2]||x[1])])}}
+  return {book:m[1],ranges:out,partial}}
+function gospelHTML(ref){const p=parseRef(ref);if(!p||!GOS||!GOS[p.book])return null;const B=GOS[p.book];let h="",lastC=null;
+  for(const [c1,v1,c2,v2] of p.ranges){for(let c=c1;c<=c2;c++){const ch=B[c-1];if(!ch)return null;const s=c===c1?v1:1,e=c===c2?v2:ch.length;
+      for(let v=s;v<=e;v++){const t=ch[v-1];if(t==null)continue;h+=`<sup>${c!==lastC?c+",":""}${v}</sup>${esc(t)} `;lastC=c}}}
+  return h?{html:h,partial:p.partial}:null}
+loadGospels().then(()=>{if($("#v-hoje").classList.contains("on"))renderHoje()});
+
+/* ============ VISTA: HOJE ============ */
+function setAccent(c){document.documentElement.style.setProperty("--acc",COL[c]);document.documentElement.style.setProperty("--accs",COLS[c])}
+function renderHoje(){
+  const r=lit(cur),y=cur.getFullYear(),mm=String(cur.getMonth()+1).padStart(2,"0"),dd=String(cur.getDate()).padStart(2,"0");
+  setAccent(r.color);$("#dpick").value=iso(cur);
+  $("#h-date").textContent=DN[cur.getDay()]+", "+cur.getDate()+" de "+MN[cur.getMonth()]+" de "+y+(same(cur,now())?" · hoje":"");
+  $("#t-hoje").textContent=r.cel||r.title;
+  $("#h-meta").innerHTML=[`<span class="chip"><i></i>${CNAME[r.color]}</span>`,`<span class="chip">${esc(r.season)}</span>`,r.cel?`<span class="chip">${esc(r.title)}</span>`:"",r.sub?`<span class="chip">${esc(r.sub)}</span>`:"",`<span class="chip">Domingos: Ano ${r.cy}</span>`,`<span class="chip">Dias de semana: Ano ${r.par}</span>`].join("");
+  const url=`https://www.vaticannews.va/pt/palavra-do-dia/${y}/${mm}/${dd}.html`;
+  const iso_=iso(cur),ref=r.g||(!brDiffers(cur)&&LEIT&&LEIT[iso_])||null;
+  const lk=ref&&LINK.find(([p])=>ref.startsWith(p)),rd=lk&&R.find(x=>x.id===lk[1]);
+  const off=`<a href="${url}" target="_blank" rel="noopener">Ver a liturgia completa do dia (Vatican News) ↗</a>`;
+  let body;
+  if(ref&&GOS){const t=gospelHTML(ref);
+    body=t?`<div class="gtitle">Evangelho de Jesus Cristo segundo ${EVN[ref.slice(0,2)]}</div><div class="gtext">${t.html}</div><p class="gresp">Palavra da Salvação. — <b>Glória a vós, Senhor.</b></p><p class="small mute">Tradução: Bíblia Portuguesa Mundial (domínio público). Na missa, no Brasil, lê-se a tradução oficial da CNBB, com pequenas diferenças de redação.${t.partial?" Versículos marcados com a ou b no lecionário aparecem inteiros.":""}</p><p>${off}</p>`
+      :`<p>${off}</p>`}
+  else if(ref&&GOS===null){body=`<p class="mute">Carregando o texto…</p>`;loadGospels().then(()=>{if(same(lit(cur).date||cur,cur))renderHoje()})}
+  else if(ref){body=`<p>Não foi possível carregar o texto agora.</p><p>${off}</p>`}
+  else body=`<p>A referência deste dia de semana ainda não está no app. Abra o texto oficial:</p><p style="margin:0">${off}</p>`;
+  $("#h-gospel").innerHTML=`<div class="eyebrow">Evangelho</div>${ref?`<div class="gref">${esc(ref)}</div>`:""}${body}${r.br?`<p class="small mute">No Brasil esta solenidade é celebrada neste domingo. O Vatican News segue o calendário romano geral e pode mostrar outra liturgia hoje.</p>`:""}${rd?`<p style="margin:0"><a href="#l-${rd.id}">Aprofundar com a leitura comentada “${esc(rd.t)}” →</a></p>`:""}`;
+  const s=SEASON[r.key];$("#h-season").innerHTML=`<h3>${esc(s[0])}</h3><p style="margin-top:8px">${esc(s[1])}</p>`;
+  renderYear(r);
+  const k="pad-d-"+iso(cur);$("#h-note").value=LS.get(k)||"";$("#h-saved").textContent="";
+}
+function renderYear(r){
+  const ly=r.ly,s=adv1(ly-1),e=adv1(ly),E=easter(ly),ash=add(E,-46),pent=add(E,49),X=D(ly-1,12,25),b=add(bapt(ly),1);
+  const seg=[["Advento",s,X,"roxo"],["Natal",X,b,"branco"],["Tempo Comum",b,ash,"verde"],["Quaresma",ash,E,"roxo"],["Páscoa",E,add(pent,1),"branco"],["Tempo Comum",add(pent,1),e,"verde"]];
+  const tot=diff(e,s),pos=Math.max(0,Math.min(1,diff(cur,s)/tot));
+  $("#y-title").textContent=`Ano litúrgico ${ly-1}–${String(ly).slice(2)} · Ano ${r.cy}`;
+  $("#y-bar").innerHTML=seg.map(([n,a,z,c])=>`<span title="${n}" style="width:${diff(z,a)/tot*100}%;background:${COL[c]};opacity:${n===r.season||(n==="Natal"&&r.key==="natal")||(n==="Páscoa"&&r.key==="pascoa")||(n==="Quaresma"&&(r.key==="quaresma"||r.key==="santa"))?1:.28}"></span>`).join("")+`<span class="mark" style="left:${pos*100}%" aria-hidden="true"></span>`;
+  $("#y-leg").innerHTML=[["Advento","roxo",s],["Natal","branco",X],["Tempo Comum","verde",b],["Quaresma","roxo",ash],["Páscoa","branco",E]].map(([n,c,a])=>`<span><b style="background:${COL[c]}"></b>${n} · ${a.getDate()}/${a.getMonth()+1}</span>`).join("");
+}
+$("#prev").onclick=()=>{cur=add(cur,-1);renderHoje()};
+$("#next").onclick=()=>{cur=add(cur,1);renderHoje()};
+$("#today").onclick=()=>{cur=now();renderHoje()};
+$("#dpick").onchange=e=>{if(e.target.value){cur=fromIso(e.target.value);renderHoje()}};
+let tN;$("#h-note").oninput=e=>{clearTimeout(tN);tN=setTimeout(()=>{$("#h-saved").textContent=LS.set("pad-d-"+iso(cur),e.target.value)?"Guardado.":"Não foi possível guardar neste navegador."},400)};
+document.addEventListener("keydown",e=>{if(!$("#v-hoje").classList.contains("on")||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowLeft")$("#prev").click();if(e.key==="ArrowRight")$("#next").click()});
+
+/* ============ VISTA: LEITURAS ============ */
+const TEMAS=["Todas","Criação","Aliança","Espera de um filho","Amor"];let tema="Todas";
+function renderLista(){
+  $("#filters").innerHTML=TEMAS.map(t=>`<button aria-pressed="${t===tema}" data-t="${t}">${t}</button>`).join("");
+  $("#rlist").innerHTML=R.filter(x=>tema==="Todas"||x.tema===tema).map(x=>`<a class="ritem" href="#l-${x.id}"><img class="thumb" src="media/${IMG[x.id][0]}.jpg" alt="" loading="lazy"><h3>${esc(x.t)}</h3><span class="ref">${esc(x.ref)}</span><p>${esc(x.tema)}${LS.get("pad-r-"+x.id)?` · <span class="done">lida</span>`:""}</p></a>`).join("");
+}
+$("#filters").onclick=e=>{const b=e.target.closest("button");if(b){tema=b.dataset.t;renderLista()}};
+function renderLeitura(id){
+  const i=R.findIndex(x=>x.id===id),x=R[i];if(!x){location.hash="leituras";return}
+  const p=R[i-1],n=R[i+1],note=LS.get("pad-n-"+id)||"",lida=!!LS.get("pad-r-"+id);
+  $("#rdetail").innerHTML=`<a class="back" href="#leituras">‹ Leituras do casal</a>
+  <div class="eyebrow">${esc(x.ref)} · ${esc(x.tema)}</div><h1>${esc(x.t)}</h1>
+  <figure class="rimg"><img src="media/${IMG[x.id][0]}.jpg" alt="${esc(IMG[x.id][1])}"><figcaption>${esc(IMG[x.id][1])}</figcaption></figure>
+  <p class="sin">${esc(x.sin)}</p><p class="note">Síntese nossa do texto. Leia a passagem completa (${esc(x.ref)}) na sua Bíblia.</p>
+  <div class="block"><h3>Contexto histórico e cultural</h3><div class="ctx">${x.ctx.map(c=>`<div><h4>${esc(c[0])}</h4><p>${esc(c[1])}</p><div class="src">Fonte: ${esc(c[2])}</div></div>`).join("")}</div></div>
+  <div class="block"><h3>Para conversar a dois</h3><ul class="q">${x.q.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>
+  <div class="block"><h3>Gesto da semana</h3><p style="margin-top:8px">${esc(x.gesto)}</p></div>
+  <div class="block"><h3>Oração do casal</h3><div class="prayer">${esc(x.or)}</div></div>
+  <div class="block"><h3>Nossas respostas</h3><p class="mute small">Ficam guardadas só neste navegador.</p><textarea id="rnote" aria-label="Nossas respostas">${esc(note)}</textarea><div class="saved" id="rsaved"></div>
+  <label class="check"><input type="checkbox" id="rlida" ${lida?"checked":""}> Já fizemos esta leitura juntos</label></div>
+  <div class="pn">${p?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#l-${p.id}">‹ ${esc(p.t)}</a>`:"<span></span>"}${n?`<a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="#l-${n.id}">${esc(n.t)} ›</a>`:""}</div>`;
+  let t;$("#rnote").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{$("#rsaved").textContent=LS.set("pad-n-"+id,e.target.value)?"Guardado.":"Não foi possível guardar neste navegador."},400)};
+  $("#rlida").onchange=e=>LS.set("pad-r-"+id,e.target.checked?"1":"");
+  window.scrollTo(0,0);
+}
+
+/* ============ VISTA: LIVROS ============ */
+const total=G.reduce((s,g)=>s+g[2].length,0);
+function renderLivros(q=""){
+  const n=q.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");let c=0;
+  $("#blist").innerHTML=G.map(([h,sub,bs])=>{const f=bs.filter(b=>!n||b.slice(0,6).join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").includes(n));c+=f.length;if(!f.length)return"";
+    return `<div class="grp"><h2>${esc(h)}</h2><p class="gsub">${esc(sub)}</p>${f.map(b=>{const rd=b[6]&&R.find(x=>x.id===b[6]);return `<details class="bk"${n?" open":""}><summary><span class="ab">${esc(b[0])}</span><span class="nm">${esc(b[1])}</span>${b[7]?`<span class="dc">deuterocanônico</span>`:""}</summary><div class="bkb"><dl><dt>Nome original</dt><dd>${esc(b[2])}</dd><dt>Origem do nome</dt><dd>${esc(b[3])}</dd><dt>Contexto</dt><dd>${esc(b[4])}</dd>${b[5]?`<dt>Para o casal</dt><dd>${esc(b[5])}${rd?` <a href="#l-${rd.id}">Ler “${esc(rd.t)}” →</a>`:""}</dd>`:""}</dl></div></details>`}).join("")}</div>`}).join("")||`<p class="mute" style="margin-top:24px">Nenhum livro encontrado para “${esc(q)}”.</p>`;
+  $("#bcount").textContent=n?`${c} de ${total} livros`:`${total} livros`;
+}
+$("#bsearch").oninput=e=>renderLivros(e.target.value);
+
+/* ============ GALERIA ============ */
+$("#gal").innerHTML=GAL.map(([f,c])=>`<figure><img src="media/${f}.jpg" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+const gstep=d=>{const g=$("#gal");g.scrollBy({left:d*(g.firstElementChild.offsetWidth+12),behavior:"smooth"})};
+$("#gprev").onclick=()=>gstep(-1);$("#gnext").onclick=()=>gstep(1);
+$("#gal").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.stopPropagation();gstep(-1)}if(e.key==="ArrowRight"){e.stopPropagation();gstep(1)}});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video[autoplay]").forEach(v=>{v.removeAttribute("autoplay");v.pause();v.controls=true});
+
+/* ============ MÚSICA DO APP (sintetizada, domínio público) ============ */
+const Music=(()=>{
+  let ctx=null,vol=null,wet=null,bus=null,on=false,timer=null,next=0,beat=0,ti=0,v=0.6,muted=false;
+  const f=m=>440*Math.pow(2,(m-69)/12);
+  function tone(m,t,d,type,g,att,cut){const o=ctx.createOscillator(),a=ctx.createGain(),lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cut||2200;o.type=type;o.frequency.value=f(m);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+att);a.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(lp);lp.connect(a);a.connect(bus);o.start(t);o.stop(t+d+0.05)}
+  /* Pachelbel: Cânone em Ré (baixo ostinato, acordes e as duas primeiras entradas do violino) */
+  const PB=[50,45,47,42,43,38,43,45],PC=[[62,66,69],[61,64,69],[62,66,71],[61,66,69],[62,67,71],[62,66,69],[62,67,71],[61,64,69]],V1=[78,76,74,73,71,69,71,73],V2=[74,73,71,69,67,66,67,64];
+  /* Bach: Prelúdio em Dó maior, BWV 846, compassos 1 a 11 */
+  const BA=[[60,64,67,72,76],[60,62,69,74,77],[59,62,67,74,77],[60,64,67,72,76],[60,64,69,76,81],[60,62,66,69,74],[59,62,67,74,79],[59,60,64,67,72],[57,60,64,67,72],[50,57,62,66,72],[55,59,62,67,71]],PAT=[0,1,2,3,4,2,3,4];
+  const TR=[
+    {t:"Cânone em Ré",a:"Johann Pachelbel (1653–1706)",d:1.05,play(n,t){const i=n%8,c=Math.floor(n/8),B=1.05;tone(PB[i],t,B*1.1,"triangle",0.16,0.03);PC[i].forEach(m=>tone(m,t,B*1.3,"sine",0.035,0.25));if(c>0)tone((c%2?V1:V2)[i],t,B*1.5,"triangle",0.09,0.06)}},
+    {t:"Prelúdio em Dó maior, BWV 846",a:"Johann Sebastian Bach (1685–1750)",d:0.2,play(n,t){const bar=BA[Math.floor(n/16)%BA.length],k=n%16,idx=PAT[k%8],D=0.2;const dur=idx===0&&k%8===0?D*8.5:idx===1&&k%8===1?D*7.5:D*2.2;tone(bar[idx],t,dur,"triangle",idx<2?0.075:0.085,0.008,3000)}}
+  ];
+  function sched(){while(next<ctx.currentTime+1.2){TR[ti].play(beat,next);next+=TR[ti].d;beat++}}
+  function impulse(){const len=ctx.sampleRate*2.6,buf=ctx.createBuffer(2,len,ctx.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.4)}return buf}
+  function setVol(){if(!vol)return;const t=ctx.currentTime;vol.gain.cancelScheduledValues(t);vol.gain.setValueAtTime(vol.gain.value,t);vol.gain.linearRampToValueAtTime(muted?0:v*0.9,t+0.15)}
+  function newBus(){if(bus){const old=bus,t=ctx.currentTime;old.gain.cancelScheduledValues(t);old.gain.setValueAtTime(old.gain.value,t);old.gain.linearRampToValueAtTime(0,t+0.4);setTimeout(()=>{try{old.disconnect()}catch(e){}},1800)}bus=ctx.createGain();bus.gain.value=0;bus.connect(vol);bus.connect(wet);bus.gain.linearRampToValueAtTime(1,ctx.currentTime+1.5)}
+  function init(){if(ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();vol=ctx.createGain();vol.gain.value=0;vol.connect(ctx.destination);const cv=ctx.createConvolver();cv.buffer=impulse();wet=ctx.createGain();wet.gain.value=0.35;wet.connect(cv);cv.connect(vol);return true}
+  function start(){try{if(!init())return false;ctx.resume();if(!on){newBus();next=ctx.currentTime+0.12;beat=0;clearInterval(timer);timer=setInterval(sched,200);sched();on=true}setVol();return true}catch(e){return false}}
+  function stop(){if(!ctx||!on)return;clearInterval(timer);on=false;const t=ctx.currentTime;bus.gain.cancelScheduledValues(t);bus.gain.setValueAtTime(bus.gain.value,t);bus.gain.linearRampToValueAtTime(0,t+0.8);setTimeout(()=>{if(!on)ctx.suspend()},1200)}
+  function go(d){ti=(ti+d+TR.length)%TR.length;if(on){clearInterval(timer);newBus();next=ctx.currentTime+0.3;beat=0;timer=setInterval(sched,200);sched()}}
+  return {start,stop,next:()=>go(1),prev:()=>go(-1),get on(){return on},get track(){return TR[ti]},get vol(){return v},set vol(x){v=Math.max(0,Math.min(1,x));if(v>0)muted=false;setVol()},get muted(){return muted},set muted(x){muted=x;setVol()}};
+})();
+try{const sv=LS.get("pad-vol");if(sv!==null&&sv!=="")Music.vol=+sv/100}catch(e){}
+function ui(){
+  $("#p-t").textContent=Music.track.t;$("#p-a").textContent=Music.track.a;
+  $("#p-play").setAttribute("aria-label",Music.on?"Pausar":"Tocar");
+  $("#p-ic").innerHTML=Music.on?'<path d="M7 5h4v14H7zM13 5h4v14h-4z"></path>':'<path d="M8 5v14l11-7z"></path>';
+  const m=Music.muted||Music.vol===0;$("#p-mute").setAttribute("aria-pressed",m);$("#p-mute").setAttribute("aria-label",m?"Ativar som":"Silenciar");
+  $("#p-waves").style.display=m?"none":"";$("#p-x").style.display=m?"":"none";
+  $("#p-vol").value=Math.round(Music.vol*100);
+  const b=$("#snd");b.hidden=false;b.setAttribute("aria-pressed",Music.on);
+}
+const showPlayer=v=>{$("#player").hidden=!v;$("#snd").setAttribute("aria-expanded",v);$("#snd").setAttribute("aria-label",v?"Ocultar o player de música":"Mostrar o player de música")};
+function enter(withMusic){if(withMusic)Music.start();$("#splash").classList.add("hide");setTimeout(()=>{$("#splash").hidden=true},650);showPlayer(withMusic);ui()}
+$("#sp-music").onclick=()=>enter(true);
+$("#sp-silent").onclick=()=>enter(false);
+$("#sp-spot").addEventListener("click",e=>{e.preventDefault();enter(false);showPlayer(true);loadEmb()});
+$("#snd").onclick=()=>showPlayer($("#player").hidden);
+$("#p-close").onclick=()=>{showPlayer(false);$("#snd").focus()};
+$("#p-play").onclick=()=>{Music.on?Music.stop():Music.start();ui()};
+$("#p-next").onclick=()=>{Music.next();if(!Music.on)Music.start();ui()};
+$("#p-prev").onclick=()=>{Music.prev();if(!Music.on)Music.start();ui()};
+const saveVol=()=>LS.set("pad-vol",String(Math.round(Music.vol*100)));
+$("#p-up").onclick=()=>{Music.vol=Music.vol+0.1;saveVol();ui()};
+$("#p-down").onclick=()=>{Music.vol=Music.vol-0.1;saveVol();ui()};
+$("#p-vol").oninput=e=>{Music.vol=+e.target.value/100;saveVol();ui()};
+$("#p-mute").onclick=()=>{if(Music.vol===0)Music.vol=0.5;else Music.muted=!Music.muted;ui()};
+$("#p-spot").addEventListener("click",()=>{if(Music.on){Music.stop();ui()}});
+$("#p-emb").addEventListener("mouseenter",()=>{});
+$("#sp-music").focus();
+
+/* ============ RECADOS (Firebase: Auth + Firestore + Cloud Messaging) ============ */
+const Rec=(()=>{
+  const V="12.18.0",CDN="https://www.gstatic.com/firebasejs/"+V+"/",cfg=window.FIREBASE_CONFIG||{};
+  const ok=!!(cfg.apiKey&&cfg.projectId&&!/COLE|SEU_/.test(cfg.apiKey+cfg.projectId));
+  let A=null,S=null,app=null,auth=null,dbf=null,me=null,myName="",msgs=[],seen=0,photo=null,first=true,opened=false,unsub=null,unsubU=null,signup=false;
+  const st=t=>{$("#rstatus").textContent=t;$("#rstatus").hidden=!t};
+  const show=(id,v)=>{$(id).hidden=!v};
+  const fmtT=ms=>new Date(ms).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  const fmtD=ms=>{const d=new Date(ms),t=new Date(),y=new Date(t.getFullYear(),t.getMonth(),t.getDate()-1);if(d.toDateString()===t.toDateString())return "Hoje";if(d.toDateString()===y.toDateString())return "Ontem";return d.toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:d.getFullYear()===t.getFullYear()?undefined:"numeric"})};
+  const ERR={"auth/invalid-credential":"E-mail ou senha incorretos.","auth/wrong-password":"E-mail ou senha incorretos.","auth/user-not-found":"Não há conta com esse e-mail. Toque em “Criar conta”.","auth/email-already-in-use":"Já existe uma conta com esse e-mail. Use “Entrar”.","auth/weak-password":"A senha precisa ter pelo menos 6 caracteres.","auth/invalid-email":"Confira o e-mail digitado.","auth/too-many-requests":"Muitas tentativas. Espere alguns minutos e tente de novo.","auth/network-request-failed":"Sem conexão com a internet.","auth/unauthorized-domain":"Este endereço ainda não foi autorizado no Firebase (veja o LEIA-ME, passo 2)."};
+  const errMsg=e=>ERR[e&&e.code]||"Algo deu errado ("+((e&&e.code)||"erro")+").";
+  const unread=()=>msgs.filter(m=>m.de!==me&&m.emMs>seen).length;
+  function badge(){const n=me?unread():0,b=$("#nbadge");b.hidden=!n;b.textContent=n;document.title=(n?"("+n+") ":"")+"Palavra a Dois";
+    const sp=$("#sp-unread");if(sp){sp.hidden=!n;sp.textContent=n===1?"Há 1 recado novo para você":"Há "+n+" recados novos para você"}
+    try{if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+  async function markSeen(){if(!opened||document.hidden||!me||!msgs.length)return;const last=Math.max(0,...msgs.filter(m=>m.de!==me).map(m=>m.emMs));if(last<=seen)return;seen=last;badge();
+    try{await S.setDoc(S.doc(dbf,"usuarios",me),{visto:last,nome:myName},{merge:true})}catch(e){}}
+  function render(){const th=$("#thread");if(!me){th.innerHTML="";return}
+    if(!msgs.length){th.innerHTML='<p class="mute" style="text-align:center;margin:40px 0">Nenhum recado ainda. Escreva o primeiro!</p>';return}
+    let h="",lastDay="";
+    for(const m of msgs){const d=fmtD(m.emMs);if(d!==lastDay){h+=`<div class="day">${esc(d)}</div>`;lastDay=d}
+      const mine=m.de===me,who=mine?"Você":(m.nome||"Meu amor");
+      const img=typeof m.foto==="string"&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(m.foto)?`<img src="${m.foto}" alt="Foto enviada por ${esc(who)}" loading="lazy">`:"";
+      h+=`<div class="msg${mine?" me":""}">${img}${m.texto?`<div class="bub">${esc(m.texto)}</div>`:""}<div class="mmeta"><span>${esc(who)} · ${fmtT(m.emMs)}</span>${mine?`<button class="mdel" data-id="${esc(m.id)}">Apagar</button>`:""}</div></div>`}
+    const atBottom=window.innerHeight+window.scrollY>=document.body.scrollHeight-160;th.innerHTML=h;
+    if(opened&&(atBottom||first))$("#composer").scrollIntoView({block:"end"});first=false}
+  function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true},6000)}
+  function stop(){if(unsub)unsub();if(unsubU)unsubU();unsub=unsubU=null;msgs=[];seen=0;badge();render()}
+  function loginUI(){show("#rlogin",true);show("#rverify",false);show("#ruser",false);show("#composer",false);st("Entrem com a conta de vocês para ler e enviar recados. Só os dois e-mails autorizados conseguem ver as mensagens.")}
+  function setMode(up){signup=up;show("#lnamewrap",up);$("#lgo").textContent=up?"Criar conta":"Entrar";$("#lmode").textContent=up?"Já tenho conta: entrar":"Primeira vez? Criar conta";$("#lpass").autocomplete=up?"new-password":"current-password";$("#lmsg").textContent=""}
+  function start(){
+    unsubU=S.onSnapshot(S.doc(dbf,"usuarios",me),s=>{const v=s.exists()?+(s.data().visto||0):0;if(v>seen){seen=v;badge()}},()=>{});
+    const tmo=setTimeout(()=>st("Não foi possível conectar agora. Verifique a internet; o app tenta de novo sozinho."),10000);
+    unsub=S.onSnapshot(S.query(S.collection(dbf,"recados"),S.orderBy("emMs","desc"),S.limit(300)),snap=>{
+      clearTimeout(tmo);st("");
+      const fresh=!first&&!snap.metadata.fromCache?snap.docChanges().filter(c=>c.type==="added"&&c.doc.data().de!==me):[];
+      msgs=snap.docs.map(d=>({id:d.id,...d.data()})).filter(m=>typeof m.emMs==="number").reverse();
+      render();badge();markSeen();
+      if(fresh.length&&!(opened&&!document.hidden)){const m=fresh[0].doc.data();toast((m.nome||"Seu amor")+" deixou um recado"+(m.foto&&!m.texto?" com foto":"")+" ♥")}
+    },e=>{clearTimeout(tmo);st(e&&e.code==="permission-denied"?"Esta conta não está autorizada a ver os recados. Confira se o e-mail está na lista das regras do Firebase (LEIA-ME, passo 2).":"Os recados não puderam ser carregados ("+(e&&e.code||"erro")+").")});
+  }
+  async function init(){
+    if(!ok){st("Os recados ainda não foram configurados. Sigam o passo a passo do arquivo LEIA-ME (Firebase) e preencham o arquivo firebase-config.js.");return}
+    try{const [ap,au,fs]=await Promise.all([import(CDN+"firebase-app.js"),import(CDN+"firebase-auth.js"),import(CDN+"firebase-firestore.js")]);A=au;S=fs;
+      app=ap.initializeApp(cfg);auth=au.getAuth(app);au.setPersistence(auth,au.browserLocalPersistence).catch(()=>{});dbf=fs.getFirestore(app)}
+    catch(e){st("Não foi possível carregar os recados (sem internet?).");return}
+    A.onAuthStateChanged(auth,u=>{stop();me=null;
+      if(!u){loginUI();return}
+      if(!u.emailVerified){show("#rlogin",false);show("#rverify",true);show("#ruser",false);show("#composer",false);$("#vemail").textContent=u.email;st("");return}
+      me=u.uid;myName=u.displayName||u.email.split("@")[0];
+      show("#rlogin",false);show("#rverify",false);show("#ruser",true);show("#composer",true);$("#rname").textContent="Olá, "+myName;
+      $("#rnotif").hidden=!cfg.vapidKey||(typeof Notification!=="undefined"&&Notification.permission==="granted"&&localStorage.getItem("pad-push")==="1");
+      st("Conectando…");start()});
+  }
+  $("#lmode").onclick=()=>setMode(!signup);
+  $("#rlogin").addEventListener("submit",async e=>{e.preventDefault();const em=$("#lemail").value.trim(),pw=$("#lpass").value,nm=$("#lname").value.trim();$("#lmsg").textContent=signup?"Criando a conta…":"Entrando…";
+    try{if(signup){if(!nm){$("#lmsg").textContent="Digite como quer ser chamado(a).";return}const c=await A.createUserWithEmailAndPassword(auth,em,pw);await A.updateProfile(c.user,{displayName:nm});await A.sendEmailVerification(c.user);$("#vemail").textContent=em;show("#rlogin",false);show("#rverify",true)}
+      else await A.signInWithEmailAndPassword(auth,em,pw);$("#lmsg").textContent=""}catch(err){$("#lmsg").textContent=errMsg(err)}});
+  $("#lforgot").onclick=async()=>{const em=$("#lemail").value.trim();if(!em){$("#lmsg").textContent="Digite seu e-mail acima e toque de novo em “Esqueci a senha”.";return}
+    try{await A.sendPasswordResetEmail(auth,em);$("#lmsg").textContent="Enviamos um e-mail para você criar uma nova senha."}catch(err){$("#lmsg").textContent=errMsg(err)}};
+  $("#vdone").onclick=async()=>{const u=auth.currentUser;if(!u)return;$("#vmsg").textContent="Verificando…";try{await u.reload();if(u.emailVerified){await u.getIdToken(true);location.reload()}else $("#vmsg").textContent="Ainda não aparece como confirmado. Abra o link do e-mail (veja também a caixa de spam)."}catch(err){$("#vmsg").textContent=errMsg(err)}};
+  $("#vagain").onclick=async()=>{try{await A.sendEmailVerification(auth.currentUser);$("#vmsg").textContent="E-mail reenviado."}catch(err){$("#vmsg").textContent=errMsg(err)}};
+  $("#vout").onclick=$("#rout").onclick=()=>A&&A.signOut(auth);
+  $("#rnotif").onclick=async()=>{const b=$("#rnotif");b.textContent="Ativando…";
+    try{const M=await import(CDN+"firebase-messaging.js");
+      if(!(await M.isSupported())){b.textContent="Ativar notificações";toast(/iPhone|iPad/.test(navigator.userAgent)?"No iPhone, adicione o app à Tela de Início e abra por lá para ativar as notificações.":"Este navegador não aceita notificações.");return}
+      if(await Notification.requestPermission()!=="granted"){b.textContent="Ativar notificações";toast("As notificações não foram permitidas.");return}
+      const reg=await navigator.serviceWorker.ready;const token=await M.getToken(M.getMessaging(app),{vapidKey:cfg.vapidKey,serviceWorkerRegistration:reg});
+      await S.setDoc(S.doc(dbf,"usuarios",me),{tokens:S.arrayUnion(token),nome:myName},{merge:true});localStorage.setItem("pad-push","1");b.hidden=true;toast("Notificações ativadas neste aparelho ♥")}
+    catch(err){b.textContent="Ativar notificações";toast("Não foi possível ativar as notificações ("+(err&&err.code||err&&err.message||"erro")+").")}};
+  async function shrink(file){const url=URL.createObjectURL(file);try{const im=await new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=url});
+      let max=1400,q=0.82,out="";for(let k=0;k<6;k++){const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<850000)return out;max=Math.round(max*0.82);q=Math.max(0.6,q-0.06)}
+      return out.length<850000?out:null}finally{URL.revokeObjectURL(url)}}
+  const sendOk=()=>{$("#csend").disabled=!($("#ctext").value.trim()||photo)};
+  $("#ctext").addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(e.target.scrollHeight,180)+"px";sendOk()});
+  $("#ctext").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&matchMedia("(min-width:700px)").matches){e.preventDefault();$("#composer").requestSubmit()}});
+  $("#cfile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;$("#cmsg").textContent="Preparando a foto…";
+    try{photo=await shrink(f);if(!photo)throw 0;$("#cprevimg").src=photo;$("#cprev").hidden=false;$("#cmsg").textContent=""}catch(err){photo=null;$("#cmsg").textContent="Não consegui preparar essa imagem."}sendOk()});
+  $("#cprevx").onclick=()=>{photo=null;$("#cprev").hidden=true;sendOk()};
+  $("#composer").addEventListener("submit",async e=>{e.preventDefault();const texto=$("#ctext").value.trim();if((!texto&&!photo)||!me)return;$("#csend").disabled=true;$("#cmsg").textContent="Enviando…";
+    try{await S.addDoc(S.collection(dbf,"recados"),{de:me,nome:myName,texto:texto.slice(0,2000),foto:photo||null,emMs:Date.now(),criado:S.serverTimestamp()});
+      $("#ctext").value="";$("#ctext").style.height="";photo=null;$("#cprev").hidden=true;$("#cmsg").textContent=""}
+    catch(err){$("#cmsg").textContent=err&&err.code==="permission-denied"?"Esta conta não tem permissão para enviar recados.":"Não foi possível enviar. Tente de novo."}sendOk()});
+  $("#thread").addEventListener("click",async e=>{const b=e.target.closest(".mdel");if(!b)return;
+    if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Apagar de vez?";setTimeout(()=>{if(b.isConnected){b.classList.remove("sure");b.textContent="Apagar"}},4000);return}
+    try{await S.deleteDoc(S.doc(dbf,"recados",b.dataset.id))}catch(err){b.textContent="Não foi possível apagar"}});
+  document.addEventListener("visibilitychange",markSeen);
+  init();
+  return {opened(){opened=true;first=true;render();markSeen();setTimeout(()=>{if(!$("#composer").hidden)$("#ctext").focus({preventScroll:true})},50)},closed(){opened=false}};
+})();
+/* Spotify: carrega o player só quando o painel abre */
+const loadEmb=()=>{const f=$("#p-emb");if(f&&!f.src)f.src=f.dataset.src};
+$("#snd").addEventListener("click",loadEmb);document.getElementById("sp-music").addEventListener("click",loadEmb);
+/* App instalável e funcionando sem internet */
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ============ ROTAS ============ */
+let lastNav=null;
+function flap(){const f=$("#flap");if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;f.classList.remove("go");void f.offsetWidth;f.classList.add("go")}
+function route(){
+  const h=(location.hash||"#hoje").slice(1);
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));Rec.closed();
+  let nav=h;
+  if(h.startsWith("l-")){$("#v-leitura").classList.add("on");renderLeitura(h.slice(2));nav="leituras"}
+  else if(["leituras","livros","fontes","recados"].includes(h)){$("#v-"+h).classList.add("on");if(h==="leituras")renderLista();if(h==="recados")Rec.opened();window.scrollTo(0,0)}
+  else{$("#v-hoje").classList.add("on");nav="hoje";renderHoje()}
+  if(nav!=="hoje")setAccent(lit(now()).color);
+  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+nav?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  const v=document.querySelector(".view.on");if(lastNav!==null&&(nav!==lastNav||h.startsWith("l-"))){flap();v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter")}lastNav=nav;
+}
+window.addEventListener("hashchange",route);
+renderLivros();route();
+}
+</script>
+</body>
+</html>

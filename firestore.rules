@@ -1,0 +1,27 @@
+rules_version = '2';
+// Regras dos recados do Palavra a Dois.
+// TROQUE os dois e-mails abaixo pelos de vocês (exatamente como usarão para entrar no app).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function casal() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['email-dele@exemplo.com', 'email-dela@exemplo.com'];
+    }
+    match /recados/{id} {
+      allow read: if casal();
+      allow create: if casal()
+        && request.resource.data.de == request.auth.uid
+        && request.resource.data.texto is string
+        && request.resource.data.texto.size() <= 2000
+        && request.resource.data.emMs is number
+        && (request.resource.data.foto == null
+            || (request.resource.data.foto is string && request.resource.data.foto.size() < 900000));
+      allow delete: if casal() && resource.data.de == request.auth.uid;
+    }
+    match /usuarios/{uid} {
+      allow read: if casal();
+      allow write: if casal() && request.auth.uid == uid;
+    }
+  }
+}
